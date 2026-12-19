@@ -576,10 +576,13 @@
       }
     }
 
-    function fmt(n) { return Number(n || 0).toLocaleString('id-ID'); }
-    function q() { return document.getElementById('searchInput').value.toLowerCase(); }
-    function esc(str) { return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-    function getNisn(s) { return s.nisn || s.nis || ''; }
+function fmt(n) { return Number(n || 0).toLocaleString('id-ID'); }
+function q() { return document.getElementById('searchInput').value.toLowerCase(); }
+function esc(str) { return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function getNisn(s) {
+  const key = Object.keys(s || {}).find(k => k.trim().toLowerCase().includes('nis'));
+  return key ? s[key] : '';
+}
 
     function renderAll() {
       const term = q();

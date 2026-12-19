@@ -280,6 +280,33 @@
     .modal-table-wrap table td { font-size: 12px; padding: 7px 10px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
 
+    /* ADMINISTRASI TES */
+    .adm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .adm-tab { padding: 7px 12px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; color: #334155; }
+    .adm-tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .adm-sheet { background: #fff; color: #000; border: 1px solid #cbd5e1; padding: 24px 28px; font-family: Arial, Helvetica, sans-serif; line-height: 1.4; }
+    .adm-kop { display: grid; grid-template-columns: 62px 1fr 62px; align-items: center; border-bottom: 2.5px double #000; padding-bottom: 8px; margin-bottom: 14px; text-align: center; }
+    .adm-kop img { width: 58px; height: 58px; object-fit: contain; margin: auto; display: block; }
+    .adm-kop h3 { font-size: 14px; margin: 1px 0; text-transform: uppercase; }
+    .adm-kop p { font-size: 11px; margin: 1px 0; }
+    .adm-title { text-align: center; font-size: 14px; font-weight: 800; text-transform: uppercase; margin: 10px 0 12px; text-decoration: underline; }
+    .adm-meta { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 12px; }
+    .adm-meta td { border: none; padding: 2px 4px; vertical-align: top; }
+    .adm-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .adm-tbl th, .adm-tbl td { border: 1px solid #000; padding: 5px 7px; }
+    .adm-tbl th { background: #f1f5f9; text-align: center; }
+    .adm-ttd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 22px; font-size: 12px; text-align: center; }
+    .adm-sign-space { height: 58px; display: flex; align-items: center; justify-content: center; }
+    .adm-sign-space img { max-height: 68px; object-fit: contain; mix-blend-mode: multiply; }
+    .meja-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .meja-card { border: 2px dashed #000; padding: 12px 10px; text-align: center; page-break-inside: avoid; break-inside: avoid; }
+    .meja-num { font-size: 28px; font-weight: 900; border: 2px solid #000; display: inline-block; padding: 2px 16px; margin-bottom: 6px; }
+    .denah-board { background: #1e293b; color: #fff; text-align: center; padding: 8px; font-weight: 700; margin-bottom: 14px; border-radius: 4px; font-size: 12.5px; }
+    .denah-grid { display: grid; gap: 10px; }
+    .denah-seat { border: 1.5px solid #000; padding: 8px 6px; text-align: center; font-size: 11px; min-height: 64px; display: flex; flex-direction: column; justify-content: center; background: #fff; page-break-inside: avoid; }
+    .ruang-banner { border: 6px double #000; padding: 56px 24px; text-align: center; }
+    .ruang-banner .rb-num { font-size: 72px; font-weight: 900; letter-spacing: 2px; margin: 18px 0; }
+
     footer { text-align: center; font-size: 11.5px; color: #475569; margin-top: auto; padding-top: 8px; }
 
     @media (max-width: 960px) {
@@ -294,6 +321,7 @@
       .topbar, .sidebar, .page-title, .no-print, .modal-overlay, footer { display: none !important; }
       .main { padding: 0 !important; }
       .table-card { box-shadow: none !important; background: transparent !important; padding: 0 !important; }
+      .adm-sheet { border: none !important; padding: 6px 10px !important; }
       .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 8px !important;
@@ -357,6 +385,21 @@
           </li>
           <li class="nav-item" data-view="guru" onclick="switchView('guru')"><div class="nav-item-left">🎓 <span>Guru</span></div></li>
           <li class="nav-item" data-view="ruang" onclick="switchView('ruang')"><div class="nav-item-left">🚪 <span>Ruang</span></div></li>
+          <li>
+            <div class="nav-item" id="admDropdownBtn" onclick="toggleAdmMenu()">
+              <div class="nav-item-left">🗂️ <span>Administrasi Tes</span></div>
+              <span class="chevron" id="admChevron">▾</span>
+            </div>
+            <ul class="submenu" id="admSubmenu">
+              <li class="sub-item" onclick="openAdmTab('pengaturan')">⚙️ Pengaturan Ruangan</li>
+              <li class="sub-item" onclick="openAdmTab('meja')">🏷️ Nomor Meja</li>
+              <li class="sub-item" onclick="openAdmTab('hadir')">📝 Daftar Hadir</li>
+              <li class="sub-item" onclick="openAdmTab('ba')">📄 Berita Acara</li>
+              <li class="sub-item" onclick="openAdmTab('denah')">🗺️ Denah Duduk</li>
+              <li class="sub-item" onclick="openAdmTab('nomor')">🚪 Nomor Ruangan</li>
+              <li class="sub-item" onclick="openAdmTab('tatib')">📜 Tata Tertib Pengawas</li>
+            </ul>
+          </li>
           <li class="nav-item" data-view="ujian" onclick="switchView('ujian')"><div class="nav-item-left">📋 <span>Ujian</span></div></li>
           <li class="nav-item" data-view="monitoring" onclick="switchView('monitoring')"><div class="nav-item-left">📈 <span>Monitoring Live</span></div></li>
           <li class="nav-item" data-view="pengaturan" onclick="switchView('pengaturan')"><div class="nav-item-left">⚙️ <span>Pengaturan</span></div></li>
@@ -462,6 +505,43 @@
         </section>
       </div>
 
+      <!-- ADMINISTRASI TES -->
+      <div id="view-adm-tes" class="view-section">
+        <div class="page-title no-print">
+          <h1>Administrasi Tes</h1>
+          <p>Cetak otomatis kelengkapan ruang ujian berdasarkan data siswa & pengaturan sekolah</p>
+        </div>
+        <section class="table-card">
+          <div class="no-print">
+            <div class="adm-tabs" id="admTabs">
+              <button class="adm-tab active" data-tab="pengaturan" onclick="openAdmTab('pengaturan')">⚙️ Pengaturan Ruangan</button>
+              <button class="adm-tab" data-tab="meja" onclick="openAdmTab('meja')">🏷️ Nomor Meja</button>
+              <button class="adm-tab" data-tab="hadir" onclick="openAdmTab('hadir')">📝 Daftar Hadir</button>
+              <button class="adm-tab" data-tab="ba" onclick="openAdmTab('ba')">📄 Berita Acara</button>
+              <button class="adm-tab" data-tab="denah" onclick="openAdmTab('denah')">🗺️ Denah Duduk</button>
+              <button class="adm-tab" data-tab="nomor" onclick="openAdmTab('nomor')">🚪 Nomor Ruangan</button>
+              <button class="adm-tab" data-tab="tatib" onclick="openAdmTab('tatib')">📜 Tata Tertib Pengawas</button>
+            </div>
+            <div class="form-inline" style="align-items:center;">
+              <select id="admRuang" onchange="saveAdmCfg();renderAdmTes()"><option value="">-- Pilih Ruang --</option></select>
+              <input id="admSesi" placeholder="Sesi (mis: Sesi 1)" oninput="saveAdmCfg();renderAdmTes()" />
+              <input id="admMapel" placeholder="Mata Pelajaran" oninput="saveAdmCfg();renderAdmTes()" />
+              <input id="admTanggal" type="date" onchange="saveAdmCfg();renderAdmTes()" />
+              <input id="admWaktu" placeholder="Waktu (mis: 07.30 - 09.30 WIB)" oninput="saveAdmCfg();renderAdmTes()" />
+              <input id="admPengawas1" placeholder="Pengawas 1" oninput="saveAdmCfg();renderAdmTes()" />
+              <input id="admPengawas2" placeholder="Pengawas 2" oninput="saveAdmCfg();renderAdmTes()" />
+              <select id="admKolom" onchange="saveAdmCfg();renderAdmTes()" style="max-width:130px;">
+                <option value="3">3 Kolom Meja</option>
+                <option value="4" selected>4 Kolom Meja</option>
+                <option value="5">5 Kolom Meja</option>
+              </select>
+              <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Cetak Dokumen</button>
+            </div>
+          </div>
+          <div id="admPreview" class="adm-sheet"></div>
+        </section>
+      </div>
+
       <!-- UJIAN -->
       <div id="view-ujian" class="view-section">
         <div class="page-title"><h1>Manajemen Ujian</h1><p>Buat jadwal ujian baru beserta token otomatis untuk siswa</p></div>
@@ -497,7 +577,7 @@
         </section>
       </div>
 
-      <footer>Sistem CBT TKA • Versi 2.9.0 • © 2026</footer>
+      <footer>Sistem CBT TKA • Versi 3.0.0 • © 2026</footer>
     </main>
   </div>
 
@@ -582,7 +662,7 @@
 
   <script>
     // TEMPEL WEB APP URL GOOGLE APPS SCRIPT ANDA DI SINI:
-    const API_URL = "https://script.google.com/macros/s/AKfycbwPe7zYv3Srsprezi_8AEd37IjRpH7ft2d4q2D5wSi3mAMnVB3fj73w_7eaud24_WsR/exec";
+    const API_URL = "";
 
     let state = { siswa: [], guru: [], ruang: [], liveUjian: [], pelanggaran: [] };
 
@@ -891,6 +971,11 @@
       document.getElementById('logBody').innerHTML = state.pelanggaran.length ? state.pelanggaran.map(p => `
         <tr><td>${esc(p.waktu)}</td><td>${esc(p.nisn || p.nis)}</td><td><strong>${esc(p.nama_siswa)}</strong></td><td>${esc(p.nama_ujian)}</td><td><span class="badge badge-red">${esc(p.jenis_pelanggaran)}</span></td></tr>
       `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada pelanggaran terdeteksi.</td></tr>';
+
+      if (document.getElementById('view-adm-tes').classList.contains('active')) {
+        syncAdmInputs();
+        renderAdmTes();
+      }
     }
 
     function editSiswa(id) {
@@ -1013,6 +1098,215 @@
         if (json.status === 'success') await loadDashboard();
         else alert('Gagal: ' + json.message);
       } catch (err) { alert('Gagal menghapus data.'); }
+    }
+
+    // =============================================
+    // ADMINISTRASI TES
+    // =============================================
+    let admTab = 'pengaturan';
+
+    function getAdmCfg() {
+      const def = {
+        ruang: '', sesi: 'Sesi 1', mapel: 'Bahasa Indonesia',
+        tanggal: new Date().toISOString().slice(0, 10), waktu: '07.30 - 09.30 WIB',
+        pengawas1: '', pengawas2: '', kolom: 4
+      };
+      try { return { ...def, ...JSON.parse(localStorage.getItem('cbt_adm_cfg') || '{}') }; }
+      catch (e) { return def; }
+    }
+
+    function saveAdmCfg() {
+      const cfg = {
+        ruang: document.getElementById('admRuang').value,
+        sesi: document.getElementById('admSesi').value,
+        mapel: document.getElementById('admMapel').value,
+        tanggal: document.getElementById('admTanggal').value,
+        waktu: document.getElementById('admWaktu').value,
+        pengawas1: document.getElementById('admPengawas1').value,
+        pengawas2: document.getElementById('admPengawas2').value,
+        kolom: Number(document.getElementById('admKolom').value) || 4
+      };
+      localStorage.setItem('cbt_adm_cfg', JSON.stringify(cfg));
+    }
+
+    function toggleAdmMenu() {
+      document.getElementById('admSubmenu').classList.toggle('open');
+      document.getElementById('admChevron').classList.toggle('rotate');
+    }
+
+    function openAdmTab(tab) {
+      admTab = tab;
+      switchView('adm-tes');
+      document.getElementById('admSubmenu').classList.add('open');
+      document.getElementById('admChevron').classList.add('rotate');
+      document.querySelectorAll('.adm-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      syncAdmInputs();
+      renderAdmTes();
+    }
+
+    function syncAdmInputs() {
+      const cfg = getAdmCfg();
+      const sel = document.getElementById('admRuang');
+      if (!sel) return;
+      const ruangList = [...new Set(state.siswa.map(s => String(s.ruang || '').trim()).filter(Boolean))].sort();
+      sel.innerHTML = `<option value="">-- Semua Ruang --</option>` +
+        ruangList.map(r => `<option value="${esc(r)}" ${cfg.ruang === r ? 'selected' : ''}>Ruang ${esc(r)}</option>`).join('');
+      document.getElementById('admSesi').value = cfg.sesi;
+      document.getElementById('admMapel').value = cfg.mapel;
+      document.getElementById('admTanggal').value = cfg.tanggal;
+      document.getElementById('admWaktu').value = cfg.waktu;
+      document.getElementById('admPengawas1').value = cfg.pengawas1;
+      document.getElementById('admPengawas2').value = cfg.pengawas2;
+      document.getElementById('admKolom').value = cfg.kolom;
+    }
+
+    function buildAdmKop(cfg) {
+      return `
+        <div class="adm-kop">
+          <div>${cfg.logoKiri ? `<img src="${cfg.logoKiri}" alt="Logo Kiri">` : ''}</div>
+          <div>
+            <p>PEMERINTAH ${esc(cfg.provinsi)} — ${esc(cfg.kabupaten)}</p>
+            <h3>${esc(cfg.sekolah)}</h3>
+            <p><strong>${esc(cfg.ujian)} • TAHUN PELAJARAN ${esc(cfg.tapel)}</strong></p>
+          </div>
+          <div>${cfg.logoKanan ? `<img src="${cfg.logoKanan}" alt="Logo Kanan">` : ''}</div>
+        </div>
+      `;
+    }
+
+    function renderAdmTes() {
+      const box = document.getElementById('admPreview');
+      if (!box) return;
+      const cfg = getCardCfg();
+      const ac = getAdmCfg();
+      const list = ac.ruang
+        ? state.siswa.filter(s => String(s.ruang || '').trim() === ac.ruang)
+        : state.siswa;
+      const rLabel = ac.ruang ? `RUANG ${esc(ac.ruang)}` : 'SEMUA RUANG';
+      const tgl = formatTanggalID(ac.tanggal);
+      const kop = buildAdmKop(cfg);
+
+      if (admTab === 'pengaturan') {
+        const summary = {};
+        state.siswa.forEach(s => {
+          const r = String(s.ruang || '-').trim();
+          summary[r] = (summary[r] || 0) + 1;
+        });
+        const rows = Object.keys(summary).sort().map((r, i) => `
+          <tr>
+            <td style="text-align:center;">${i+1}</td>
+            <td style="text-align:center;"><strong>Ruang ${esc(r)}</strong></td>
+            <td style="text-align:center;">${summary[r]} Peserta</td>
+            <td style="text-align:center;">${esc(ac.sesi)}</td>
+            <td style="text-align:center;" class="no-print">
+              <button class="btn btn-outline" onclick="document.getElementById('admRuang').value='${esc(r)}';saveAdmCfg();openAdmTab('hadir')">Pilih &amp; Buka Daftar Hadir</button>
+            </td>
+          </tr>
+        `).join('') || '<tr><td colspan="5" style="text-align:center;">Belum ada data siswa.</td></tr>';
+        box.innerHTML = `${kop}<div class="adm-title">REKAPITULASI PENGATURAN RUANGAN</div>
+          <table class="adm-tbl"><thead><tr><th>No</th><th>Ruang</th><th>Jumlah Peserta</th><th>Sesi</th><th class="no-print">Aksi</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+
+      if (admTab === 'meja') {
+        box.innerHTML = `<div class="adm-title" style="margin-top:0;">NOMOR MEJA PESERTA — ${rLabel} (${esc(ac.sesi)})</div>
+          <div class="meja-grid">${list.map((s, i) => `
+            <div class="meja-card">
+              <div style="font-size:10px;font-weight:700;margin-bottom:4px;">${esc(cfg.sekolah)}</div>
+              <div class="meja-num">${String(i+1).padStart(2, '0')}</div>
+              <div style="font-size:12px;font-weight:700;">${esc(String(s.nama || '').toUpperCase())}</div>
+              <div style="font-size:10.5px;">No. Peserta: ${esc(s.nomor_peserta || getNisn(s))}</div>
+              <div style="font-size:10.5px;">NISN: ${esc(getNisn(s))} | Kelas: ${esc(s.kelas)}</div>
+            </div>
+          `).join('') || '<p>Tidak ada peserta di ruang ini.</p>'}</div>`;
+      }
+
+      if (admTab === 'hadir') {
+        box.innerHTML = `${kop}<div class="adm-title">DAFTAR HADIR PESERTA UJIAN</div>
+          <table class="adm-meta">
+            <tr><td style="width:15%;">Ruang</td><td style="width:35%;">: <strong>${rLabel}</strong></td><td style="width:18%;">Hari / Tanggal</td><td>: ${esc(tgl)}</td></tr>
+            <tr><td>Sesi</td><td>: ${esc(ac.sesi)}</td><td>Mata Pelajaran</td><td>: ${esc(ac.mapel)}</td></tr>
+            <tr><td>Jumlah Peserta</td><td>: ${list.length} Orang</td><td>Waktu</td><td>: ${esc(ac.waktu)}</td></tr>
+          </table>
+          <table class="adm-tbl">
+            <thead><tr><th style="width:36px;">No</th><th>No. Peserta</th><th>NISN</th><th>Nama Peserta</th><th>Kelas</th><th style="width:130px;">Tanda Tangan</th></tr></thead>
+            <tbody>${list.map((s, i) => `
+              <tr>
+                <td style="text-align:center;">${i+1}</td>
+                <td>${esc(s.nomor_peserta || getNisn(s))}</td>
+                <td>${esc(getNisn(s))}</td>
+                <td>${esc(String(s.nama || '').toUpperCase())}</td>
+                <td style="text-align:center;">${esc(s.kelas)}</td>
+                <td style="font-size:10px;text-align:${i % 2 === 0 ? 'left' : 'right'};">${i+1}. ....................</td>
+              </tr>
+            `).join('') || '<tr><td colspan="6" style="text-align:center;">Belum ada peserta.</td></tr>'}</tbody>
+          </table>
+          <div class="adm-ttd-grid">
+            <div>Pengawas 1,<div class="adm-sign-space"></div><strong>${esc(ac.pengawas1 || '(....................................)')}</strong></div>
+            <div>${esc(cfg.kota)}, ${esc(tgl)}<br>Pengawas 2,<div class="adm-sign-space"></div><strong>${esc(ac.pengawas2 || '(....................................)')}</strong></div>
+          </div>`;
+      }
+
+      if (admTab === 'ba') {
+        box.innerHTML = `${kop}<div class="adm-title">BERITA ACARA PELAKSANAAN UJIAN</div>
+          <p style="font-size:12.5px;text-align:justify;margin-bottom:10px;">
+            Pada hari ini, tanggal <strong>${esc(tgl)}</strong>, bertempat di <strong>${esc(cfg.sekolah)}</strong> (${rLabel}, ${esc(ac.sesi)}),
+            telah dilaksanakan <strong>${esc(cfg.ujian)}</strong> mata pelajaran <strong>${esc(ac.mapel)}</strong> pukul <strong>${esc(ac.waktu)}</strong> dengan rincian sebagai berikut:
+          </p>
+          <table class="adm-tbl" style="margin-bottom:12px;">
+            <tr><td style="width:40%;">Jumlah Peserta Terdaftar</td><td>: <strong>${list.length}</strong> orang</td></tr>
+            <tr><td>Jumlah Peserta Hadir</td><td>: ............ orang</td></tr>
+            <tr><td>Jumlah Peserta Tidak Hadir</td><td>: ............ orang</td></tr>
+            <tr><td>Nomor Peserta Tidak Hadir</td><td>: ........................................................................</td></tr>
+          </table>
+          <div style="font-size:12px;margin-bottom:6px;"><strong>Catatan selama pelaksanaan ujian:</strong></div>
+          <div style="border:1px solid #000;min-height:80px;padding:8px;font-size:11.5px;">Ujian berlangsung dengan tertib, lancar, dan aman.</div>
+          <div class="adm-ttd-grid">
+            <div>Pengawas 1,<div class="adm-sign-space"></div><strong>${esc(ac.pengawas1 || '(....................................)')}</strong><br><br>Pengawas 2,<div class="adm-sign-space"></div><strong>${esc(ac.pengawas2 || '(....................................)')}</strong></div>
+            <div>Mengetahui,<br>${esc(cfg.jabatan)},<div class="adm-sign-space">${cfg.ttd ? `<img src="${cfg.ttd}" alt="TTD">` : ''}</div><strong>${esc(cfg.kepsek)}</strong><br>NIP. ${esc(cfg.nip)}</div>
+          </div>`;
+      }
+
+      if (admTab === 'denah') {
+        box.innerHTML = `${kop}<div class="adm-title">DENAH DUDUK PESERTA — ${rLabel} (${esc(ac.sesi)})</div>
+          <div class="denah-board">PAPAN TULIS / MEJA PENGAWAS</div>
+          <div class="denah-grid" style="grid-template-columns:repeat(${ac.kolom}, minmax(0, 1fr));">
+            ${list.map((s, i) => `
+              <div class="denah-seat">
+                <div style="font-weight:900;font-size:12px;">Meja ${String(i+1).padStart(2,'0')}</div>
+                <div style="font-weight:700;margin-top:2px;">${esc(String(s.nama || '').toUpperCase())}</div>
+                <div style="font-size:10px;color:#334155;">${esc(s.nomor_peserta || getNisn(s))} • ${esc(s.kelas)}</div>
+              </div>
+            `).join('') || '<p>Belum ada peserta di ruang ini.</p>'}
+          </div>`;
+      }
+
+      if (admTab === 'nomor') {
+        box.innerHTML = `<div class="ruang-banner">
+          ${cfg.logoKanan ? `<img src="${cfg.logoKanan}" style="width:90px;height:90px;object-fit:contain;margin-bottom:10px;">` : ''}
+          <h2 style="font-size:24px;text-transform:uppercase;">${esc(cfg.sekolah)}</h2>
+          <p style="font-size:16px;font-weight:700;margin-top:4px;">${esc(cfg.ujian)} — TP ${esc(cfg.tapel)}</p>
+          <div class="rb-num">${rLabel}</div>
+          <p style="font-size:20px;font-weight:700;">${esc(ac.sesi)} • ${list.length} PESERTA</p>
+          <p style="font-size:14px;margin-top:14px;color:#334155;">Harap tenang — Ujian sedang berlangsung</p>
+        </div>`;
+      }
+
+      if (admTab === 'tatib') {
+        box.innerHTML = `${kop}<div class="adm-title">TATA TERTIB PENGAWAS RUANG UJIAN</div>
+          <ol style="font-size:12.5px;line-height:1.7;padding-left:22px;">
+            <li>Pengawas ruang wajib hadir di lokasi ujian paling lambat <strong>30 menit</strong> sebelum ujian dimulai untuk menerima pengarahan dari panitia.</li>
+            <li>Memeriksa kesiapan ruang ujian, perangkat komputer/laptop, jaringan internet, nomor meja, dan denah duduk peserta.</li>
+            <li>Memastikan seluruh peserta masuk ruangan dengan tertib, duduk sesuai nomor meja/denah, dan hanya membawa alat yang diperbolehkan.</li>
+            <li>Membacakan tata tertib peserta ujian serta membagikan/mengumumkan <strong>Token Ujian</strong> setelah waktu ujian dimulai.</li>
+            <li>Mengisi dan menandatangani <strong>Daftar Hadir</strong> serta memantau kepatuhan peserta (mencegah membuka tab baru, mencontek, atau berkomunikasi antar peserta).</li>
+            <li>Mencatat setiap pelanggaran atau kendala teknis pada kolom catatan <strong>Berita Acara Pelaksanaan Ujian</strong>.</li>
+            <li>Menyerahkan kembali Daftar Hadir, Berita Acara, dan log kendala kepada panitia segera setelah ujian selesai.</li>
+          </ol>
+          <div class="adm-ttd-grid">
+            <div></div>
+            <div>${esc(cfg.kota)}, ${esc(tgl)}<br>${esc(cfg.jabatan)},<div class="adm-sign-space">${cfg.ttd ? `<img src="${cfg.ttd}" alt="TTD">` : ''}</div><strong>${esc(cfg.kepsek)}</strong><br>NIP. ${esc(cfg.nip)}</div>
+          </div>`;
+      }
     }
 
     loadDashboard();

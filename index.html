@@ -36,7 +36,6 @@
     .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
     .nav-item.active { background: linear-gradient(90deg, #3b5bdb, #2b4594); color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(59,91,219,0.3); }
 
-    /* Submenu Dropdown */
     .submenu { list-style: none; display: none; flex-direction: column; gap: 3px; margin: 4px 0 6px 18px; padding-left: 10px; border-left: 2px solid rgba(255,255,255,0.14); }
     .submenu.open { display: flex; }
     .sub-item { padding: 8px 10px; border-radius: 7px; font-size: 12.5px; cursor: pointer; color: #cbd5e1; transition: 0.2s; }
@@ -44,7 +43,6 @@
     .sub-item.active { background: rgba(59,91,219,0.45); color: #fff; font-weight: 600; }
     .chevron { font-size: 11px; transition: transform 0.2s; }
     .chevron.rotate { transform: rotate(180deg); }
-
     .logout { margin-top: 20px; padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.1); color: #f87171; font-size: 13.5px; font-weight: 500; cursor: pointer; }
 
     .main { flex: 1; padding: 26px 28px; display: flex; flex-direction: column; gap: 22px; overflow-x: auto; }
@@ -81,51 +79,125 @@
     .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; color: #fff; }
     .badge-green { background: #16a34a; } .badge-amber { background: #a87b16; } .badge-red { background: #dc2626; }
 
-    .btn { background: var(--navy-dark); color: #fff; border: none; padding: 7px 13px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .btn { background: var(--navy-dark); color: #fff; border: none; padding: 7px 13px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn:hover { opacity: 0.9; }
     .btn-primary { background: #2563eb; }
+    .btn-outline { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
     .btn-amber { background: #d97706; padding: 5px 10px; font-size: 11.5px; }
     .btn-danger { background: #dc2626; padding: 5px 10px; font-size: 11.5px; }
     .btn-secondary { background: #64748b; }
-    .action-group { display: flex; gap: 6px; }
+    .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .form-inline { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; background: #edf2f7; padding: 14px; border-radius: 10px; }
     .form-inline input, .form-inline select { padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; background: #fff; flex: 1; min-width: 135px; }
 
-    /* Foto Preview */
     .foto-thumb { width: 42px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; background: #e2e8f0; }
     .foto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .foto-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
     .foto-box { width: 96px; height: 120px; border-radius: 8px; border: 1px dashed #94a3b8; display: grid; place-items: center; overflow: hidden; background: #f1f5f9; color: #64748b; font-size: 11px; }
     .foto-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Kartu Peserta */
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
-    .id-card {
-      background: #fff; border: 1.5px solid #1d2647; border-radius: 10px;
-      overflow: hidden; page-break-inside: avoid; break-inside: avoid;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+    /* =============================================
+       KARTU PESERTA (SESUAI CONTOH)
+    ============================================= */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); gap: 18px; }
+    .kp-card {
+      background: #fff; border: 1.5px solid #000; color: #000;
+      width: 100%; max-width: 440px; page-break-inside: avoid; break-inside: avoid;
+      font-family: Arial, Helvetica, sans-serif;
     }
-    .id-header { background: #1d2647; color: #fff; padding: 10px 14px; text-align: center; }
-    .id-header h3 { font-size: 13.5px; letter-spacing: 0.4px; }
-    .id-header p { font-size: 10.5px; opacity: 0.85; margin-top: 2px; }
-    .id-body { display: flex; gap: 12px; padding: 12px 14px; align-items: flex-start; }
-    .id-photo { width: 78px; height: 98px; border: 1px solid #94a3b8; border-radius: 5px; overflow: hidden; flex-shrink: 0; background: #f1f5f9; display: grid; place-items: center; font-size: 10px; color: #64748b; text-align: center; }
-    .id-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .id-info { font-size: 11.5px; line-height: 1.65; flex: 1; }
-    .id-info table td { padding: 1px 4px 1px 0; border: none; font-size: 11.5px; vertical-align: top; }
-    .id-footer { border-top: 1px dashed #cbd5e1; padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: #475569; background: #f8fafc; }
+    .kp-header {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1.5px solid #000; padding: 8px 10px; gap: 8px; background: #fff;
+    }
+    .kp-logo {
+      width: 56px; height: 56px; flex-shrink: 0; display: grid; place-items: center;
+      overflow: hidden; font-size: 9px; color: #64748b; text-align: center;
+    }
+    .kp-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .kp-title { flex: 1; text-align: center; line-height: 1.25; }
+    .kp-title .t1 { font-size: 12.5px; font-weight: 500; text-transform: uppercase; }
+    .kp-title .t2 { font-size: 12px; font-weight: 500; text-transform: uppercase; }
+    .kp-title .t3 { font-size: 15px; font-weight: 800; text-transform: uppercase; margin: 2px 0; }
+    .kp-title .t4 { font-size: 11.5px; font-weight: 500; text-transform: uppercase; }
+
+    .kp-body { position: relative; padding: 10px 14px 12px; overflow: hidden; min-height: 220px; }
+    .kp-watermark {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      font-size: 7.5px; font-weight: 700; color: rgba(34, 197, 94, 0.38);
+      line-height: 1.45; white-space: nowrap; user-select: none;
+    }
+    .kp-content { position: relative; z-index: 1; }
+    .kp-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    .kp-table td {
+      border: none; padding: 2px 2px; font-size: 12.5px; color: #000; vertical-align: top;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .kp-table td.lbl { width: 105px; }
+    .kp-table td.sep { width: 10px; }
+
+    .kp-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: 6px; padding-left: 34px; }
+    .kp-photo {
+      width: 78px; height: 104px; border: 1px solid #000; background: rgba(255,255,255,0.45);
+      display: grid; place-items: center; text-align: center; font-size: 11px; color: #111;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .kp-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .kp-sign { flex: 1; font-size: 11.5px; line-height: 1.3; position: relative; min-width: 170px; padding-left: 16px; }
+    .kp-sign-img { height: 48px; margin: -4px 0 -8px -6px; display: flex; align-items: center; }
+    .kp-sign-img img { max-height: 52px; max-width: 140px; object-fit: contain; mix-blend-mode: multiply; }
+    .kp-sign-name { font-weight: 700; text-transform: uppercase; }
+    .kp-sign-nip { font-size: 11px; }
+
+    /* =============================================
+       MODAL CETAK KARTU PESERTA (SESUAI GAMBAR 2)
+    ============================================= */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto;
+      border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); display: flex; flex-direction: column;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 18px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; font-size: 14px; font-weight: 600;
+    }
+    .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #64748b; }
+    .modal-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .m-row { display: grid; grid-template-columns: 165px 1fr; align-items: center; gap: 12px; font-size: 13px; }
+    .m-row label { text-align: right; color: #334155; font-weight: 500; }
+    .m-row input, .m-row select { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; width: 100%; background: #fff; }
+    .m-file { display: flex; gap: 0; }
+    .m-file input[type="text"] { border-top-right-radius: 0; border-bottom-right-radius: 0; background: #f8fafc; }
+    .m-browse { background: #e2e8f0; border: 1px solid #cbd5e1; border-left: none; padding: 7px 14px; border-radius: 0 4px 4px 0; cursor: pointer; font-size: 12.5px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+    .modal-table-wrap { border: 1px solid #cbd5e1; margin-top: 8px; max-height: 170px; overflow-y: auto; }
+    .modal-table-wrap table th { background: #f1f5f9; font-size: 12px; padding: 7px 10px; }
+    .modal-table-wrap table td { font-size: 12px; padding: 7px 10px; }
+    .modal-foot {
+      display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px;
+      border-top: 1px solid #e2e8f0; background: #f8fafc;
+    }
 
     footer { text-align: center; font-size: 11.5px; color: #475569; margin-top: auto; padding-top: 8px; }
 
-    @media (max-width: 960px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .sidebar { width: 185px; } }
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .sidebar { width: 185px; }
+      .m-row { grid-template-columns: 1fr; gap: 4px; }
+      .m-row label { text-align: left; }
+    }
     @media print {
-      body { background: #fff !important; }
-      .topbar, .sidebar, .page-title, .no-print, footer { display: none !important; }
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topbar, .sidebar, .page-title, .no-print, .modal-overlay, footer { display: none !important; }
       .main { padding: 0 !important; }
       .table-card { box-shadow: none !important; background: transparent !important; padding: 0 !important; }
-      .cards-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
-      .id-card { box-shadow: none !important; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .kp-card { max-width: none !important; }
     }
   </style>
 </head>
@@ -147,8 +219,6 @@
           <li class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
             <div class="nav-item-left">📊 <span>Dashboard</span></div>
           </li>
-
-          <!-- Dropdown Data Siswa -->
           <li>
             <div class="nav-item" id="siswaDropdownBtn" onclick="toggleSiswaMenu()">
               <div class="nav-item-left">👥 <span>Data Siswa</span></div>
@@ -160,7 +230,6 @@
               <li class="sub-item" data-view="siswa-kartu" onclick="switchView('siswa-kartu')">🪪 Kartu Peserta</li>
             </ul>
           </li>
-
           <li class="nav-item" data-view="guru" onclick="switchView('guru')"><div class="nav-item-left">🎓 <span>Guru</span></div></li>
           <li class="nav-item" data-view="ruang" onclick="switchView('ruang')"><div class="nav-item-left">🚪 <span>Ruang</span></div></li>
           <li class="nav-item" data-view="ujian" onclick="switchView('ujian')"><div class="nav-item-left">📋 <span>Ujian</span></div></li>
@@ -197,9 +266,9 @@
           <form class="form-inline" id="siswaForm" onsubmit="saveSiswa(event)">
             <input type="hidden" name="id" id="siswaId" />
             <input name="nama" id="siswaNama" placeholder="Nama Lengkap" required />
-            <input name="nis" id="siswaNis" placeholder="NIS / Username" required />
-            <input name="kelas" id="siswaKelas" placeholder="Kelas (mis: XII-A)" required />
-            <input name="ruang" id="siswaRuang" placeholder="Ruang (mis: Lab 1)" required />
+            <input name="nis" id="siswaNis" placeholder="NIS" required />
+            <input name="kelas" id="siswaKelas" placeholder="Kelas (mis: XII - 4 MIPA)" required />
+            <input name="ruang" id="siswaRuang" placeholder="Ruang (mis: 07)" required />
             <input name="password" id="siswaPass" placeholder="Password (default: 123456)" />
             <button type="submit" class="btn btn-primary" id="siswaSubmitBtn">+ Tambah Siswa</button>
             <button type="button" class="btn btn-secondary" id="siswaCancelBtn" style="display:none;" onclick="resetSiswaForm()">Batal</button>
@@ -213,7 +282,7 @@
 
       <!-- 2. DATA SISWA: UPLOAD FOTO PESERTA -->
       <div id="view-siswa-foto" class="view-section">
-        <div class="page-title"><h1>Foto Peserta</h1><p>Upload foto siswa di sini — foto otomatis dikompres & langsung menempel di Kartu Peserta</p></div>
+        <div class="page-title"><h1>Foto Peserta</h1><p>Upload foto siswa di sini — otomatis tampil di kotak Pas Photo 2×3 Kartu Peserta</p></div>
         <section class="table-card">
           <div class="foto-grid" id="fotoGrid"></div>
         </section>
@@ -221,13 +290,13 @@
 
       <!-- 3. DATA SISWA: KARTU PESERTA SIAP CETAK -->
       <div id="view-siswa-kartu" class="view-section">
-        <div class="page-title"><h1>Kartu Peserta Ujian</h1><p>Kartu peserta lengkap dengan foto dan akun login ujian, siap cetak (ukuran A4)</p></div>
+        <div class="page-title"><h1>Kartu Peserta Ujian</h1><p>Format resmi dengan watermark mengikuti Nama Ujian, logo sekolah, & TTD Kepala Sekolah</p></div>
         <section class="table-card">
           <div class="table-header no-print">
             <h2>Preview Kartu Peserta</h2>
             <div class="action-group">
-              <input id="cardTitleInput" placeholder="Judul Kartu (mis: UJIAN CBT TKA 2026)" value="KARTU PESERTA UJIAN CBT • TKA 2026" oninput="renderAll()" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px;width:260px;" />
-              <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak Semua Kartu</button>
+              <button class="btn btn-outline" onclick="openPrintModal()">⚙️ Pengaturan & Cetak Kartu</button>
+              <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak Langsung</button>
             </div>
           </div>
           <div class="cards-grid" id="kartuGrid"></div>
@@ -288,303 +357,4 @@
 
       <!-- PENGATURAN -->
       <div id="view-pengaturan" class="view-section">
-        <div class="page-title"><h1>Pengaturan Sistem</h1><p>Status koneksi backend Google Apps Script</p></div>
-        <section class="table-card">
-          <p style="font-size:14px;line-height:1.8;">
-            <strong>Status API URL:</strong> <span id="apiInfo"></span><br>
-            <strong>Tips:</strong> Pastikan baris 1 tab <code>Siswa</code> di Google Sheets memiliki kolom <code>foto</code> di kolom paling kanan (kolom G).
-          </p>
-        </section>
-      </div>
-
-      <footer>Sistem CBT TKA • Versi 2.5.0 • © 2026</footer>
-    </main>
-  </div>
-
-  <script>
-    // TEMPEL WEB APP URL GOOGLE APPS SCRIPT ANDA DI SINI:
-    const API_URL = "https://script.google.com/macros/s/AKfycbwPe7zYv3Srsprezi_8AEd37IjRpH7ft2d4q2D5wSi3mAMnVB3fj73w_7eaud24_WsR/exec";
-
-    let state = { siswa: [], guru: [], ruang: [], liveUjian: [], pelanggaran: [] };
-
-    function toggleSiswaMenu() {
-      document.getElementById('siswaSubmenu').classList.toggle('open');
-      document.getElementById('siswaChevron').classList.toggle('rotate');
-    }
-
-    function switchView(name) {
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === name));
-      document.querySelectorAll('.sub-item').forEach(el => el.classList.toggle('active', el.dataset.view === name));
-      document.querySelectorAll('.view-section').forEach(el => el.classList.toggle('active', el.id === 'view-' + name));
-      if (name.startsWith('siswa-')) {
-        document.getElementById('siswaSubmenu').classList.add('open');
-        document.getElementById('siswaChevron').classList.add('rotate');
-      }
-    }
-
-    function fmt(n) { return Number(n || 0).toLocaleString('id-ID'); }
-    function q() { return document.getElementById('searchInput').value.toLowerCase(); }
-    function esc(str) { return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-
-    function renderAll() {
-      const term = q();
-
-      // Dashboard Ujian
-      const uFiltered = state.liveUjian.filter(u => String(u.nama_ujian || '').toLowerCase().includes(term) || String(u.ruangan || '').toLowerCase().includes(term));
-      document.getElementById('dashboardUjianBody').innerHTML = uFiltered.length ? uFiltered.map((u, i) => {
-        const isHampir = String(u.status).toLowerCase().includes('hampir');
-        return `<tr><td>${i+1}</td><td><strong>${esc(u.nama_ujian)}</strong></td><td>${esc(u.ruangan)}</td><td>${u.peserta_aktif || 0}/${u.total_peserta || 0}</td><td><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${u.progress || 0}%"></div></div><span>${u.progress || 0}%</span></div></td><td><span class="badge ${isHampir ? 'badge-amber' : 'badge-green'}">${esc(u.status)}</span></td><td><strong>${esc(u.token || '-')}</strong></td></tr>`;
-      }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b;">Tidak ada data ujian ditemukan.</td></tr>';
-
-      // Filter Siswa
-      const sFiltered = state.siswa.filter(s =>
-        String(s.nama || '').toLowerCase().includes(term) ||
-        String(s.nis || '').toLowerCase().includes(term) ||
-        String(s.kelas || '').toLowerCase().includes(term)
-      );
-
-      // 1. Tabel Tambah/Edit/Hapus Siswa
-      document.getElementById('siswaBody').innerHTML = sFiltered.length ? sFiltered.map((s, i) => `
-        <tr>
-          <td>${i+1}</td>
-          <td>${s.foto ? `<img src="${s.foto}" class="foto-thumb" alt="Foto" />` : `<div class="foto-thumb" style="display:grid;place-items:center;font-size:10px;color:#64748b;">-</div>`}</td>
-          <td><strong>${esc(s.nama)}</strong></td>
-          <td>${esc(s.nis)}</td>
-          <td>${esc(s.kelas)}</td>
-          <td>${esc(s.ruang)}</td>
-          <td><code>${esc(s.password || '123456')}</code></td>
-          <td>
-            <div class="action-group">
-              <button class="btn btn-amber" onclick="editSiswa('${s.id}')">Edit</button>
-              <button class="btn btn-danger" onclick="deleteRow('Siswa', '${s.id}')">Hapus</button>
-            </div>
-          </td>
-        </tr>
-      `).join('') : '<tr><td colspan="8" style="text-align:center;color:#64748b;">Belum ada data siswa.</td></tr>';
-
-      // 2. Grid Upload Foto Peserta
-      document.getElementById('fotoGrid').innerHTML = sFiltered.length ? sFiltered.map(s => `
-        <div class="foto-card">
-          <div class="foto-box">
-            ${s.foto ? `<img src="${s.foto}" alt="Foto ${esc(s.nama)}" />` : `Belum ada<br>foto`}
-          </div>
-          <div>
-            <div style="font-weight:700;font-size:13.5px;">${esc(s.nama)}</div>
-            <div style="font-size:11.5px;color:#64748b;">NIS: ${esc(s.nis)} • ${esc(s.kelas)}</div>
-          </div>
-          <label class="btn btn-primary" style="display:inline-block;">
-            📤 Upload Foto
-            <input type="file" accept="image/*" style="display:none;" onchange="handleUploadFoto(event, '${s.id}')" />
-          </label>
-        </div>
-      `).join('') : '<p style="color:#64748b;">Tambahkan data siswa terlebih dahulu di menu <strong>Tambah Data</strong>.</p>';
-
-      // 3. Grid Kartu Peserta Siap Cetak
-      const cardTitle = document.getElementById('cardTitleInput')?.value || 'KARTU PESERTA UJIAN CBT • TKA 2026';
-      document.getElementById('kartuGrid').innerHTML = sFiltered.length ? sFiltered.map(s => `
-        <div class="id-card">
-          <div class="id-header">
-            <h3>${esc(cardTitle)}</h3>
-            <p>Harap dibawa saat pelaksanaan ujian berlangsung</p>
-          </div>
-          <div class="id-body">
-            <div class="id-photo">
-              ${s.foto ? `<img src="${s.foto}" alt="Foto" />` : `FOTO<br>3×4`}
-            </div>
-            <div class="id-info">
-              <table>
-                <tr><td><strong>Nama</strong></td><td>: ${esc(s.nama)}</td></tr>
-                <tr><td><strong>NIS/User</strong></td><td>: ${esc(s.nis)}</td></tr>
-                <tr><td><strong>Kelas</strong></td><td>: ${esc(s.kelas)}</td></tr>
-                <tr><td><strong>Ruang</strong></td><td>: ${esc(s.ruang)}</td></tr>
-                <tr><td><strong>Password</strong></td><td>: <strong>${esc(s.password || '123456')}</strong></td></tr>
-              </table>
-            </div>
-          </div>
-          <div class="id-footer">
-            <span>Sistem CBT • SMANLOS</span>
-            <span>Status: <strong>Peserta Aktif</strong></span>
-          </div>
-        </div>
-      `).join('') : '<p style="color:#64748b;">Belum ada data siswa untuk dicetak kartunya.</p>';
-
-      // Guru
-      const gFiltered = state.guru.filter(g => String(g.nama || '').toLowerCase().includes(term) || String(g.mapel || '').toLowerCase().includes(term));
-      document.getElementById('guruBody').innerHTML = gFiltered.length ? gFiltered.map((g, i) => `
-        <tr><td>${i+1}</td><td><strong>${esc(g.nama)}</strong></td><td>${esc(g.mapel)}</td><td><span class="badge badge-green">${esc(g.status)}</span></td><td><button class="btn btn-danger" onclick="deleteRow('Guru', '${g.id}')">Hapus</button></td></tr>
-      `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada data guru.</td></tr>';
-
-      // Ruang
-      const rFiltered = state.ruang.filter(r => String(r.nama_ruang || '').toLowerCase().includes(term));
-      document.getElementById('ruangBody').innerHTML = rFiltered.length ? rFiltered.map((r, i) => `
-        <tr><td>${i+1}</td><td><strong>${esc(r.nama_ruang)}</strong></td><td>${esc(r.kapasitas)}</td><td><span class="badge ${String(r.status).toLowerCase()==='tersedia'?'badge-green':'badge-amber'}">${esc(r.status)}</span></td><td><button class="btn btn-danger" onclick="deleteRow('Ruang', '${r.id}')">Hapus</button></td></tr>
-      `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada data ruang.</td></tr>';
-
-      // Manajemen Ujian
-      document.getElementById('ujianBody').innerHTML = uFiltered.length ? uFiltered.map((u, i) => `
-        <tr><td>${i+1}</td><td><strong>${esc(u.nama_ujian)}</strong></td><td>${esc(u.ruangan)}</td><td>${esc(u.total_peserta)}</td><td><strong>${esc(u.token || '-')}</strong></td><td><span class="badge badge-green">${esc(u.status)}</span></td><td><button class="btn btn-danger" onclick="deleteRow('Ujian', '${u.id}')">Hapus</button></td></tr>
-      `).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b;">Belum ada data ujian.</td></tr>';
-
-      // Log Pelanggaran
-      document.getElementById('logBody').innerHTML = state.pelanggaran.length ? state.pelanggaran.map(p => `
-        <tr><td>${esc(p.waktu)}</td><td>${esc(p.nis)}</td><td><strong>${esc(p.nama_siswa)}</strong></td><td>${esc(p.nama_ujian)}</td><td><span class="badge badge-red">${esc(p.jenis_pelanggaran)}</span></td></tr>
-      `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada pelanggaran terdeteksi.</td></tr>';
-    }
-
-    // Edit & Reset Form Siswa
-    function editSiswa(id) {
-      const s = state.siswa.find(x => String(x.id) === String(id));
-      if (!s) return;
-      document.getElementById('siswaId').value = s.id;
-      document.getElementById('siswaNama').value = s.nama || '';
-      document.getElementById('siswaNis').value = s.nis || '';
-      document.getElementById('siswaKelas').value = s.kelas || '';
-      document.getElementById('siswaRuang').value = s.ruang || '';
-      document.getElementById('siswaPass').value = s.password || '';
-      document.getElementById('siswaSubmitBtn').textContent = '💾 Simpan Perubahan';
-      document.getElementById('siswaCancelBtn').style.display = 'inline-block';
-      document.getElementById('siswaNama').focus();
-    }
-
-    function resetSiswaForm() {
-      document.getElementById('siswaForm').reset();
-      document.getElementById('siswaId').value = '';
-      document.getElementById('siswaSubmitBtn').textContent = '+ Tambah Siswa';
-      document.getElementById('siswaCancelBtn').style.display = 'none';
-    }
-
-    async function saveSiswa(e) {
-      e.preventDefault();
-      if (!API_URL) return alert('Isi API_URL terlebih dahulu!');
-      const data = Object.fromEntries(new FormData(e.target).entries());
-      data.action = data.id ? 'update_siswa' : 'add_siswa';
-      const btn = document.getElementById('siswaSubmitBtn');
-      btn.textContent = 'Menyimpan...'; btn.disabled = true;
-      try {
-        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
-        const json = await res.json();
-        if (json.status === 'success') {
-          resetSiswaForm();
-          await loadDashboard();
-        } else {
-          alert('Gagal: ' + json.message);
-        }
-      } catch (err) {
-        alert('Gagal terhubung ke Apps Script. Pastikan sudah Deploy versi terbaru.');
-      }
-      btn.disabled = false;
-      if (!document.getElementById('siswaId').value) btn.textContent = '+ Tambah Siswa';
-    }
-
-    // Kompres & Upload Foto ke Google Sheets
-    function handleUploadFoto(e, id) {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (!API_URL) return alert('Isi API_URL terlebih dahulu!');
-
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = async function() {
-          const canvas = document.createElement('canvas');
-          const maxW = 180, maxH = 220;
-          let w = img.width, h = img.height;
-          const ratio = Math.min(maxW / w, maxH / h, 1);
-          w = Math.round(w * ratio); h = Math.round(h * ratio);
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          const base64 = canvas.toDataURL('image/jpeg', 0.65);
-
-          try {
-            const res = await fetch(API_URL, {
-              method: 'POST',
-              body: JSON.stringify({ action: 'upload_foto', id: id, foto: base64 })
-            });
-            const json = await res.json();
-            if (json.status === 'success') {
-              await loadDashboard();
-              alert('Foto peserta berhasil disimpan!');
-            } else {
-              alert('Gagal menyimpan foto: ' + json.message);
-            }
-          } catch (err) {
-            alert('Gagal mengupload foto. Cek koneksi Apps Script.');
-          }
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function loadDashboard() {
-      const now = new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-      document.getElementById('lastUpdated').textContent = `Selamat datang — Ringkasan sistem CBT Versi TKA • Diperbarui hari ini, ${now} WIB`;
-      document.getElementById('apiInfo').textContent = API_URL ? 'Terhubung (' + API_URL.slice(0, 45) + '...)' : 'Belum diisi!';
-
-      if (!API_URL) { renderAll(); return; }
-      try {
-        const res = await fetch(`${API_URL}?action=dashboard`);
-        const json = await res.json();
-        if (json.status === 'success') {
-          document.getElementById('valSiswa').textContent = fmt(json.stats.totalSiswa);
-          document.getElementById('valGuru').textContent = fmt(json.stats.totalGuru);
-          document.getElementById('valRuang').textContent = fmt(json.stats.totalRuang);
-          document.getElementById('subRuang').textContent = `${json.stats.ruangTersedia} ruang tersedia`;
-          document.getElementById('valUjian').textContent = fmt(json.stats.ujianAktif);
-          document.getElementById('notifCount').textContent = json.stats.pelanggaranBaru;
-          state = {
-            siswa: json.siswa || [],
-            guru: json.guru || [],
-            ruang: json.ruang || [],
-            liveUjian: json.liveUjian || [],
-            pelanggaran: json.pelanggaran || []
-          };
-          renderAll();
-          document.getElementById('liveStatus').textContent = 'Live • Update setiap 5 detik';
-        }
-      } catch (e) {
-        document.getElementById('liveStatus').textContent = 'Offline • Cek koneksi API';
-      }
-    }
-
-    async function submitForm(e, action) {
-      e.preventDefault();
-      if (!API_URL) return alert('Isi API_URL terlebih dahulu!');
-      const data = Object.fromEntries(new FormData(e.target).entries());
-      data.action = action;
-      const btn = e.target.querySelector('button');
-      const oldText = btn.textContent;
-      btn.textContent = 'Menyimpan...'; btn.disabled = true;
-      try {
-        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
-        const json = await res.json();
-        if (json.status === 'success') {
-          e.target.reset();
-          await loadDashboard();
-        } else {
-          alert('Gagal: ' + json.message);
-        }
-      } catch (err) {
-        alert('Gagal terhubung ke Apps Script.');
-      }
-      btn.textContent = oldText; btn.disabled = false;
-    }
-
-    async function deleteRow(sheet, id) {
-      if (!confirm('Hapus data ini dari Google Sheets?')) return;
-      try {
-        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'delete_row', sheet, id }) });
-        const json = await res.json();
-        if (json.status === 'success') await loadDashboard();
-        else alert('Gagal: ' + json.message);
-      } catch (err) {
-        alert('Gagal menghapus data.');
-      }
-    }
-
-    loadDashboard();
-    setInterval(loadDashboard, 5000);
-  </script>
-</body>
-</html>
+        <div class="page-title"><h1>Pengaturan Sistem

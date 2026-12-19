@@ -100,30 +100,58 @@
     /* =============================================
    KARTU PESERTA (RAPI + FOTO + TTD + QR CODE)
 ============================================= */
+/* =============================================
+   KARTU PESERTA (RAPI + FOTO + TTD + QR CODE)
+============================================= */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
-  gap: 18px;
+  gap: 20px;
   align-items: start;
 }
 .kp-card {
-  background: #fff; border: 1.5px solid #000; color: #000;
-  width: 100%; max-width: 450px; overflow: hidden;
-  page-break-inside: avoid; break-inside: avoid;
+  background: #fff;
+  border: 1.5px solid #000;
+  color: #000;
+  width: 100%;
+  max-width: 450px;
+  overflow: hidden;
+  page-break-inside: avoid;
+  break-inside: avoid;
   font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
 }
 .kp-header {
-  display: grid; grid-template-columns: 52px 1fr 52px;
-  align-items: center; border-bottom: 1.5px solid #000;
-  padding: 6px 8px; gap: 4px; background: #fff; min-height: 70px;
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: center;
+  border-bottom: 1.5px solid #000;
+  padding: 6px 8px;
+  gap: 4px;
+  background: #fff;
+  min-height: 70px;
 }
 .kp-logo {
-  width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
-  padding: 1px; overflow: hidden; font-size: 8px; color: #64748b; text-align: center;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  overflow: hidden;
+  font-size: 8px;
+  color: #64748b;
+  text-align: center;
 }
 .kp-logo img {
-  max-width: 100%; max-height: 100%; width: 100%; height: 100%;
-  object-fit: contain; object-position: center; display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 .kp-title { text-align: center; line-height: 1.25; padding: 0 2px; }
 .kp-title .t1 { font-size: 11px; font-weight: 500; text-transform: uppercase; }
@@ -133,21 +161,34 @@
 
 .kp-body { position: relative; padding: 10px 12px 12px; overflow: hidden; }
 .kp-watermark {
-  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
-  display: flex; flex-direction: column; justify-content: space-between;
-  font-size: 7.5px; font-weight: 700; color: rgba(34, 197, 94, 0.36);
-  line-height: 1.45; white-space: nowrap; user-select: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 7.5px;
+  font-weight: 700;
+  color: rgba(34, 197, 94, 0.36);
+  line-height: 1.45;
+  white-space: nowrap;
+  user-select: none;
 }
 .kp-content { position: relative; z-index: 1; }
 .kp-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
 .kp-table td {
-  border: none; padding: 1.5px 2px; font-size: 12px; color: #000; vertical-align: top;
+  border: none;
+  padding: 1.5px 2px;
+  font-size: 12px;
+  color: #000;
+  vertical-align: top;
   font-family: Arial, Helvetica, sans-serif;
 }
 .kp-table td.lbl { width: 118px; }
 .kp-table td.sep { width: 10px; }
 
-/* Baris bawah: Foto | TTD Kepsek | QR Code */
 .kp-bottom {
   display: grid;
   grid-template-columns: 74px 1fr 78px;
@@ -156,34 +197,53 @@
   margin-top: 4px;
 }
 .kp-photo {
-  width: 74px; height: 98px; border: 1px solid #000; background: #fff;
-  display: grid; place-items: center; text-align: center; font-size: 10px; color: #111;
+  width: 74px;
+  height: 98px;
+  border: 1px solid #000;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 10px;
+  color: #111;
   overflow: hidden;
 }
 .kp-photo img { width: 74px; height: 98px; object-fit: cover; display: block; }
 
-.kp-sign {
-  font-size: 10.5px; line-height: 1.25; position: relative; min-width: 0;
-}
+.kp-sign { font-size: 10.5px; line-height: 1.25; position: relative; min-width: 0; }
 .kp-sign-img {
-  position: relative; height: 64px; display: flex; align-items: center;
-  margin: -6px 0 -10px -8px; pointer-events: none;
+  position: relative;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  margin: -6px 0 -10px -8px;
+  pointer-events: none;
 }
 .kp-sign-img img {
-  max-width: 170px; width: auto; height: 96px !important; object-fit: contain;
-  mix-blend-mode: multiply; display: block;
+  max-width: 170px;
+  width: auto;
+  height: 96px !important;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  display: block;
 }
 .kp-sign-name { font-weight: 700; position: relative; z-index: 2; }
 .kp-sign-nip { font-size: 10px; position: relative; z-index: 2; }
 
 .kp-qr {
-  width: 78px; display: flex; flex-direction: column; align-items: center;
-  justify-content: flex-end; text-align: center;
-  background: #fff; padding: 3px; border: 1px solid #000; border-radius: 3px;
+  width: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  background: #fff;
+  padding: 3px;
+  border: 1px solid #000;
+  border-radius: 3px;
 }
 .kp-qr img { width: 68px; height: 68px; display: block; object-fit: contain; }
 .kp-qr span { font-size: 7px; font-weight: 700; margin-top: 2px; color: #000; line-height: 1.1; }
-
     /* Blok TTD & Stempel proporsional */
     .kp-sign { flex: 1; font-size: 11.5px; line-height: 1.3; position: relative; min-width: 185px; padding-left: 14px; }
     .kp-sign-img {
@@ -675,9 +735,10 @@ function getNisn(s) {
       `).join('') : '<p style="color:#64748b;">Tambahkan data siswa terlebih dahulu di menu <strong>Tambah Data</strong>.</p>';
 
       // 3. Kartu Peserta Format Resmi
+      // 3. Kartu Peserta Format Resmi (Tag HTML seimbang)
       const wmHTML = buildWatermarkHTML(cfg.ujian);
       const tglText = formatTanggalID(cfg.tanggal);
-      const ttdH = Number(cfg.ttdSize) || 88;
+      const ttdH = Number(cfg.ttdSize) || 96;
       document.getElementById('kartuGrid').innerHTML = sFiltered.length ? sFiltered.map(s => `
         <div class="kp-card">
           <div class="kp-header">
@@ -702,7 +763,7 @@ function getNisn(s) {
                 <tr><td class="lbl">Password</td><td class="sep">:</td><td><strong>${esc(s.password || '123456')}</strong></td></tr>
               </table>
               <div class="kp-bottom">
-                <div class="kp-photo">${s.foto ? `<img src="${s.foto}" alt="Pas Photo" />` : `Pas Photo<br>2 x 3`}</div>
+                <div class="kp-photo">${s.foto ? `<img src="${s.foto}" alt="Pas Photo" />` : `Pas Photo<br>2 &times; 3`}</div>
                 <div class="kp-sign">
                   <div>${esc(cfg.kota)}, ${esc(tglText)}</div>
                   <div>${esc(cfg.jabatan)},</div>
@@ -715,8 +776,10 @@ function getNisn(s) {
                   <span>SCAN HADIR</span>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
       `).join('') : '<p style="color:#64748b;">Belum ada data siswa untuk dicetak kartunya.</p>';
-
       // Guru
       const gFiltered = state.guru.filter(g => String(g.nama || '').toLowerCase().includes(term) || String(g.mapel || '').toLowerCase().includes(term));
       document.getElementById('guruBody').innerHTML = gFiltered.length ? gFiltered.map((g, i) => `

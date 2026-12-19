@@ -266,7 +266,7 @@
           <form class="form-inline" id="siswaForm" onsubmit="saveSiswa(event)">
             <input type="hidden" name="id" id="siswaId" />
             <input name="nama" id="siswaNama" placeholder="Nama Lengkap" required />
-            <input name="nisn" id="siswanisn" placeholder="nisn" required />
+            <input name="NISN" id="siswaNISN" placeholder="NISN" required />
             <input name="kelas" id="siswaKelas" placeholder="Kelas (mis: XII - 4 MIPA)" required />
             <input name="ruang" id="siswaRuang" placeholder="Ruang (mis: 07)" required />
             <input name="password" id="siswaPass" placeholder="Password (default: 123456)" />
@@ -274,7 +274,7 @@
             <button type="button" class="btn btn-secondary" id="siswaCancelBtn" style="display:none;" onclick="resetSiswaForm()">Batal</button>
           </form>
           <table>
-            <thead><tr><th>No</th><th>Foto</th><th>Nama</th><th>nisn</th><th>Kelas</th><th>Ruang</th><th>Password</th><th>Aksi</th></tr></thead>
+            <thead><tr><th>No</th><th>Foto</th><th>Nama</th><th>NISN</th><th>Kelas</th><th>Ruang</th><th>Password</th><th>Aksi</th></tr></thead>
             <tbody id="siswaBody"></tbody>
           </table>
         </section>
@@ -351,7 +351,7 @@
         <div class="page-title"><h1>Monitoring Live & Log Pelanggaran</h1><p>Catatan otomatis jika siswa pindah tab atau keluar layar penuh</p></div>
         <section class="table-card">
           <div class="table-header"><h2>Log Anti-Nyontek Terbaru</h2><div class="live-pill"><span class="dot"></span> Realtime</div></div>
-          <table><thead><tr><th>Waktu</th><th>nisn</th><th>Nama Siswa</th><th>Ujian</th><th>Jenisn Pelanggaran</th></tr></thead><tbody id="logBody"></tbody></table>
+          <table><thead><tr><th>Waktu</th><th>NISN</th><th>Nama Siswa</th><th>Ujian</th><th>JeNISN Pelanggaran</th></tr></thead><tbody id="logBody"></tbody></table>
         </section>
       </div>
 
@@ -627,7 +627,7 @@
       // Filter Siswa
       const sFiltered = state.siswa.filter(s =>
         String(s.nama || '').toLowerCase().includes(term) ||
-        String(s.nisn || '').toLowerCase().includes(term) ||
+        String(s.NISN || '').toLowerCase().includes(term) ||
         String(s.kelas || '').toLowerCase().includes(term)
       );
 
@@ -637,7 +637,7 @@
           <td>${i+1}</td>
           <td>${s.foto ? `<img src="${s.foto}" class="foto-thumb" alt="Foto" />` : `<div class="foto-thumb" style="display:grid;place-items:center;font-size:10px;color:#64748b;">-</div>`}</td>
           <td><strong>${esc(s.nama)}</strong></td>
-          <td>${esc(s.nisn)}</td>
+          <td>${esc(s.NISN)}</td>
           <td>${esc(s.kelas)}</td>
           <td>${esc(s.ruang)}</td>
           <td><code>${esc(s.password || '123456')}</code></td>
@@ -656,7 +656,7 @@
           <div class="foto-box">${s.foto ? `<img src="${s.foto}" alt="Foto" />` : `Belum ada<br>foto`}</div>
           <div>
             <div style="font-weight:700;font-size:13.5px;">${esc(s.nama)}</div>
-            <div style="font-size:11.5px;color:#64748b;">nisn: ${esc(s.nisn)} • ${esc(s.kelas)}</div>
+            <div style="font-size:11.5px;color:#64748b;">NISN: ${esc(s.NISN)} • ${esc(s.kelas)}</div>
           </div>
           <label class="btn btn-primary" style="display:inline-block;">
             📤 Upload Foto
@@ -684,8 +684,8 @@
             <div class="kp-watermark">${wmHTML}</div>
             <div class="kp-content">
               <table class="kp-table">
-                <tr><td class="lbl">nisn</td><td class="sep">:</td><td>${esc(s.nisn)}</td></tr>
-                <tr><td class="lbl">Nomor Peserta</td><td class="sep">:</td><td>${esc(s.nomor_peserta || s.nisn)}</td></tr>
+                <tr><td class="lbl">NISN</td><td class="sep">:</td><td>${esc(s.NISN)}</td></tr>
+                <tr><td class="lbl">Nomor Peserta</td><td class="sep">:</td><td>${esc(s.nomor_peserta || s.NISN)}</td></tr>
                 <tr><td class="lbl">Nama</td><td class="sep">:</td><td>${esc(String(s.nama || '').toUpperCase())}</td></tr>
                 <tr><td class="lbl">Kelas</td><td class="sep">:</td><td>${esc(s.kelas)}</td></tr>
                 <tr><td class="lbl">Ruang</td><td class="sep">:</td><td>${esc(s.ruang)}</td></tr>
@@ -724,7 +724,7 @@
 
       // Log Pelanggaran
       document.getElementById('logBody').innerHTML = state.pelanggaran.length ? state.pelanggaran.map(p => `
-        <tr><td>${esc(p.waktu)}</td><td>${esc(p.nisn)}</td><td><strong>${esc(p.nama_siswa)}</strong></td><td>${esc(p.nama_ujian)}</td><td><span class="badge badge-red">${esc(p.jenisn_pelanggaran)}</span></td></tr>
+        <tr><td>${esc(p.waktu)}</td><td>${esc(p.NISN)}</td><td><strong>${esc(p.nama_siswa)}</strong></td><td>${esc(p.nama_ujian)}</td><td><span class="badge badge-red">${esc(p.jeNISN_pelanggaran)}</span></td></tr>
       `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada pelanggaran terdeteksi.</td></tr>';
     }
 
@@ -733,7 +733,7 @@
       if (!s) return;
       document.getElementById('siswaId').value = s.id;
       document.getElementById('siswaNama').value = s.nama || '';
-      document.getElementById('siswanisn').value = s.nisn || '';
+      document.getElementById('siswaNISN').value = s.NISN || '';
       document.getElementById('siswaKelas').value = s.kelas || '';
       document.getElementById('siswaRuang').value = s.ruang || '';
       document.getElementById('siswaPass').value = s.password || '';

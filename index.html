@@ -97,6 +97,15 @@
     .foto-box { width: 96px; height: 120px; border-radius: 8px; border: 1px dashed #94a3b8; display: grid; place-items: center; overflow: hidden; background: #f1f5f9; color: #64748b; font-size: 11px; }
     .foto-box img { width: 100%; height: 100%; object-fit: cover; }
 
+    /* PAGINATION */
+    .pagination-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-top: 16px; padding-top: 12px;
+      border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-muted);
+    }
+    .page-btns { display: flex; align-items: center; gap: 8px; }
+    .page-btns button:disabled { opacity: 0.45; cursor: not-allowed; }
+
     /* =============================================
        KARTU PESERTA (RAPI + FOTO + TTD + QR CODE)
     ============================================= */
@@ -321,7 +330,7 @@
   <header class="topbar">
     <div class="brand"><div class="brand-icon">✓</div><span>Sistem CBT • TKA</span></div>
     <div class="topbar-right">
-      <div class="search-box"><span>🔍</span><input type="text" id="searchInput" placeholder="Cari siswa, ujian, atau ruangan..." oninput="renderAll()" /></div>
+      <div class="search-box"><span>🔍</span><input type="text" id="searchInput" placeholder="Cari siswa, ujian, atau ruangan..." oninput="pageState={siswa:1,foto:1,kartu:1};renderAll()" /></div>
       <div class="notif" title="Lihat Log Pelanggaran" onclick="switchView('monitoring')">🔔<span class="notif-badge" id="notifCount">0</span></div>
       <div class="profile"><div class="avatar">AD</div><span>Admin ⌄</span></div>
     </div>
@@ -385,7 +394,7 @@
             <input name="nisn" id="siswaNisn" placeholder="NISN (Username)" required />
             <input name="nomor_peserta" id="siswaNoPeserta" placeholder="Nomor Peserta" required />
             <input name="kelas" id="siswaKelas" placeholder="Kelas (mis: X-2)" required />
-            <input name="ruang" id="siswaRuang" placeholder="Ruang (mis: 03)" required />
+            <input type="text" inputmode="text" name="ruang" id="siswaRuang" placeholder="Ruang (mis: 03)" required />
             <input name="password" id="siswaPass" placeholder="Password (default: 123456)" />
             <button type="submit" class="btn btn-primary" id="siswaSubmitBtn">+ Tambah Siswa</button>
             <button type="button" class="btn btn-secondary" id="siswaCancelBtn" style="display:none;" onclick="resetSiswaForm()">Batal</button>
@@ -396,6 +405,7 @@
             </thead>
             <tbody id="siswaBody"></tbody>
           </table>
+          <div id="pagSiswa" class="pagination-bar no-print"></div>
         </section>
       </div>
 
@@ -404,6 +414,7 @@
         <div class="page-title"><h1>Foto Peserta</h1><p>Upload foto siswa di sini — otomatis tampil di kotak Pas Photo 2×3 Kartu Peserta</p></div>
         <section class="table-card">
           <div class="foto-grid" id="fotoGrid"></div>
+          <div id="pagFoto" class="pagination-bar no-print"></div>
         </section>
       </div>
 
@@ -419,6 +430,7 @@
             </div>
           </div>
           <div class="cards-grid" id="kartuGrid"></div>
+          <div id="pagKartu" class="pagination-bar no-print"></div>
         </section>
       </div>
 
@@ -485,7 +497,7 @@
         </section>
       </div>
 
-      <footer>Sistem CBT TKA • Versi 2.8.0 • © 2026</footer>
+      <footer>Sistem CBT TKA • Versi 2.9.0 • © 2026</footer>
     </main>
   </div>
 
@@ -573,6 +585,31 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbwPe7zYv3Srsprezi_8AEd37IjRpH7ft2d4q2D5wSi3mAMnVB3fj73w_7eaud24_WsR/exec";
 
     let state = { siswa: [], guru: [], ruang: [], liveUjian: [], pelanggaran: [] };
+
+    const PER_PAGE = 20;
+    let pageState = { siswa: 1, foto: 1, kartu: 1 };
+
+    function changePage(type, delta) {
+      pageState[type] = Math.max(1, (pageState[type] || 1) + delta);
+      renderAll();
+    }
+
+    function renderPager(elId, type, totalItems) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const totalPages = Math.max(1, Math.ceil(totalItems / PER_PAGE));
+      if (pageState[type] > totalPages) pageState[type] = totalPages;
+      const cur = pageState[type];
+      const start = totalItems ? (cur - 1) * PER_PAGE + 1 : 0;
+      const end = Math.min(cur * PER_PAGE, totalItems);
+      el.innerHTML = `
+        <span>Menampilkan <strong>${start}–${end}</strong> dari <strong>${totalItems}</strong> siswa (Halaman ${cur}/${totalPages})</span>
+        <div class="page-btns">
+          <button type="button" class="btn btn-outline" ${cur <= 1 ? 'disabled' : ''} onclick="changePage('${type}', -1)">← Prev</button>
+          <button type="button" class="btn btn-primary" ${cur >= totalPages ? 'disabled' : ''} onclick="changePage('${type}', 1)">Next →</button>
+        </div>
+      `;
+    }
 
     const DEFAULT_CFG = {
       jenjang: 'SMA/MA',
@@ -681,6 +718,7 @@
       cfg.kota = document.getElementById('cfgKota').value.trim();
       cfg.ttdSize = Number(document.getElementById('cfgTtdSize').value) || 96;
       setCardCfg(cfg);
+      pageState.kartu = 1;
       renderAll();
       closePrintModal();
       if (doPrint) setTimeout(() => window.print(), 250);
@@ -729,12 +767,19 @@
         String(s.nama || '').toLowerCase().includes(term) ||
         String(getNisn(s)).toLowerCase().includes(term) ||
         String(s.nomor_peserta || '').toLowerCase().includes(term) ||
-        String(s.kelas || '').toLowerCase().includes(term)
+        String(s.kelas || '').toLowerCase().includes(term) ||
+        String(s.ruang || '').toLowerCase().includes(term)
       );
 
-      document.getElementById('siswaBody').innerHTML = sFiltered.length ? sFiltered.map((s, i) => `
+      // 1. Tabel Tambah Data Siswa (20 per halaman)
+      const totalSiswaPage = Math.max(1, Math.ceil(sFiltered.length / PER_PAGE));
+      if (pageState.siswa > totalSiswaPage) pageState.siswa = totalSiswaPage;
+      const sStart = (pageState.siswa - 1) * PER_PAGE;
+      const sPageList = sFiltered.slice(sStart, sStart + PER_PAGE);
+
+      document.getElementById('siswaBody').innerHTML = sPageList.length ? sPageList.map((s, i) => `
         <tr>
-          <td>${i+1}</td>
+          <td>${sStart + i + 1}</td>
           <td>${s.foto ? `<img src="${s.foto}" class="foto-thumb" alt="Foto" />` : `<div class="foto-thumb" style="display:grid;place-items:center;font-size:10px;color:#64748b;">-</div>`}</td>
           <td><strong>${esc(s.nama)}</strong></td>
           <td>${esc(getNisn(s))}</td>
@@ -750,8 +795,15 @@
           </td>
         </tr>
       `).join('') : '<tr><td colspan="9" style="text-align:center;color:#64748b;">Belum ada data siswa.</td></tr>';
+      renderPager('pagSiswa', 'siswa', sFiltered.length);
 
-      document.getElementById('fotoGrid').innerHTML = sFiltered.length ? sFiltered.map(s => `
+      // 2. Foto Peserta (20 per halaman)
+      const totalFotoPage = Math.max(1, Math.ceil(sFiltered.length / PER_PAGE));
+      if (pageState.foto > totalFotoPage) pageState.foto = totalFotoPage;
+      const fStart = (pageState.foto - 1) * PER_PAGE;
+      const fPageList = sFiltered.slice(fStart, fStart + PER_PAGE);
+
+      document.getElementById('fotoGrid').innerHTML = fPageList.length ? fPageList.map(s => `
         <div class="foto-card">
           <div class="foto-box">${s.foto ? `<img src="${s.foto}" alt="Foto" />` : `Belum ada<br>foto`}</div>
           <div>
@@ -764,15 +816,22 @@
           </label>
         </div>
       `).join('') : '<p style="color:#64748b;">Tambahkan data siswa terlebih dahulu di menu <strong>Tambah Data</strong>.</p>';
+      renderPager('pagFoto', 'foto', sFiltered.length);
 
-      // Kartu Peserta (Filter Kelas + QR Code + Tag HTML seimbang)
+      // 3. Kartu Peserta (Filter Kelas + 20 per halaman + QR Code)
       const wmHTML = buildWatermarkHTML(cfg.ujian);
       const tglText = formatTanggalID(cfg.tanggal);
       const ttdH = Number(cfg.ttdSize) || 96;
       const kartuList = cfg.kelasFilter
         ? sFiltered.filter(s => String(s.kelas || '').trim() === cfg.kelasFilter)
         : sFiltered;
-      document.getElementById('kartuGrid').innerHTML = kartuList.length ? kartuList.map(s => `
+
+      const totalKartuPage = Math.max(1, Math.ceil(kartuList.length / PER_PAGE));
+      if (pageState.kartu > totalKartuPage) pageState.kartu = totalKartuPage;
+      const kStart = (pageState.kartu - 1) * PER_PAGE;
+      const kPageList = kartuList.slice(kStart, kStart + PER_PAGE);
+
+      document.getElementById('kartuGrid').innerHTML = kPageList.length ? kPageList.map(s => `
         <div class="kp-card">
           <div class="kp-header">
             <div class="kp-logo">${cfg.logoKiri ? `<img src="${cfg.logoKiri}" alt="Logo Prov Jabar" />` : `LOGO<br>JABAR`}</div>
@@ -813,6 +872,7 @@
           </div>
         </div>
       `).join('') : '<p style="color:#64748b;">Tidak ada data siswa untuk filter kelas ini.</p>';
+      renderPager('pagKartu', 'kartu', kartuList.length);
 
       const gFiltered = state.guru.filter(g => String(g.nama || '').toLowerCase().includes(term) || String(g.mapel || '').toLowerCase().includes(term));
       document.getElementById('guruBody').innerHTML = gFiltered.length ? gFiltered.map((g, i) => `
@@ -859,6 +919,10 @@
       e.preventDefault();
       if (!API_URL) return alert('Isi API_URL terlebih dahulu!');
       const data = Object.fromEntries(new FormData(e.target).entries());
+      data.ruang = String(data.ruang || '').trim();
+      data.nisn = String(data.nisn || '').trim();
+      data.nomor_peserta = String(data.nomor_peserta || '').trim();
+      data.password = String(data.password || '').trim();
       data.action = data.id ? 'update_siswa' : 'add_siswa';
       const btn = document.getElementById('siswaSubmitBtn');
       btn.textContent = 'Menyimpan...'; btn.disabled = true;

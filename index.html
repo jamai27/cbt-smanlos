@@ -179,4 +179,488 @@
     .m-row label { text-align: right; color: #334155; font-weight: 500; }
     .m-row input, .m-row select { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; width: 100%; background: #fff; }
     .m-file { display: flex; gap: 0; }
-    .m-
+    .m-file input[type="text"] { border-top-right-radius: 0; border-bottom-right-radius: 0; background: #f8fafc; }
+    .m-browse { background: #e2e8f0; border: 1px solid #cbd5e1; border-left: none; padding: 7px 14px; border-radius: 0 4px 4px 0; cursor: pointer; font-size: 12.5px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+    .m-range { display: flex; align-items: center; gap: 10px; }
+    .m-range input[type="range"] { padding: 0; accent-color: #2563eb; }
+    .m-range span { font-size: 12px; font-weight: 600; min-width: 44px; color: #1e293b; }
+    .modal-table-wrap { border: 1px solid #cbd5e1; margin-top: 8px; max-height: 170px; overflow-y: auto; }
+    .modal-table-wrap table th { background: #f1f5f9; font-size: 12px; padding: 7px 10px; }
+    .modal-table-wrap table td { font-size: 12px; padding: 7px 10px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+
+    footer { text-align: center; font-size: 11.5px; color: #475569; margin-top: auto; padding-top: 8px; }
+
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .sidebar { width: 185px; }
+      .m-row { grid-template-columns: 1fr; gap: 4px; }
+      .m-row label { text-align: left; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topbar, .sidebar, .page-title, .no-print, .modal-overlay, footer { display: none !important; }
+      .main { padding: 0 !important; }
+      .table-card { box-shadow: none !important; background: transparent !important; padding: 0 !important; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .kp-card { max-width: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">✓</div><span>Sistem CBT • TKA</span></div>
+    <div class="topbar-right">
+      <div class="search-box"><span>🔍</span><input type="text" id="searchInput" placeholder="Cari siswa, ujian, atau ruangan..." oninput="renderAll()" /></div>
+      <div class="notif" title="Lihat Log Pelanggaran" onclick="switchView('monitoring')">🔔<span class="notif-badge" id="notifCount">0</span></div>
+      <div class="profile"><div class="avatar">AD</div><span>Admin ⌄</span></div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div>
+        <div class="menu-label">Menu Utama</div>
+        <ul class="nav-list">
+          <li class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+            <div class="nav-item-left">📊 <span>Dashboard</span></div>
+          </li>
+          <li>
+            <div class="nav-item" id="siswaDropdownBtn" onclick="toggleSiswaMenu()">
+              <div class="nav-item-left">👥 <span>Data Siswa</span></div>
+              <span class="chevron" id="siswaChevron">▾</span>
+            </div>
+            <ul class="submenu" id="siswaSubmenu">
+              <li class="sub-item" data-view="siswa-data" onclick="switchView('siswa-data')">➕ Tambah Data</li>
+              <li class="sub-item" data-view="siswa-foto" onclick="switchView('siswa-foto')">🖼️ Foto Peserta</li>
+              <li class="sub-item" data-view="siswa-kartu" onclick="switchView('siswa-kartu')">🪪 Kartu Peserta</li>
+            </ul>
+          </li>
+          <li class="nav-item" data-view="guru" onclick="switchView('guru')"><div class="nav-item-left">🎓 <span>Guru</span></div></li>
+          <li class="nav-item" data-view="ruang" onclick="switchView('ruang')"><div class="nav-item-left">🚪 <span>Ruang</span></div></li>
+          <li class="nav-item" data-view="ujian" onclick="switchView('ujian')"><div class="nav-item-left">📋 <span>Ujian</span></div></li>
+          <li class="nav-item" data-view="monitoring" onclick="switchView('monitoring')"><div class="nav-item-left">📈 <span>Monitoring Live</span></div></li>
+          <li class="nav-item" data-view="pengaturan" onclick="switchView('pengaturan')"><div class="nav-item-left">⚙️ <span>Pengaturan</span></div></li>
+        </ul>
+      </div>
+      <div class="logout" onclick="if(confirm('Yakin keluar dari dashboard?')) location.reload()">Logout</div>
+    </aside>
+
+    <main class="main">
+      <!-- DASHBOARD -->
+      <div id="view-dashboard" class="view-section active">
+        <div class="page-title">
+          <h1>Dashboard Admin</h1>
+          <p id="lastUpdated">Selamat datang — Ringkasan sistem CBT Versi TKA • Memuat data...</p>
+        </div>
+        <section class="stats-grid">
+          <div class="stat-card"><div class="stat-head"><div class="stat-icon bg-blue">👥</div> Total Siswa</div><div class="stat-value" id="valSiswa">0</div><div class="stat-foot text-green">↑ Data terverifikasi</div></div>
+          <div class="stat-card"><div class="stat-head"><div class="stat-icon bg-teal">🎓</div> Total Guru</div><div class="stat-value" id="valGuru">0</div><div class="stat-foot text-green">↑ Pengawas aktif</div></div>
+          <div class="stat-card"><div class="stat-head"><div class="stat-icon bg-purple">🏢</div> Total Ruang</div><div class="stat-value" id="valRuang">0</div><div class="stat-foot text-green" id="subRuang">0 ruang tersedia</div></div>
+          <div class="stat-card"><div class="stat-head"><div class="stat-icon bg-green">📋</div> Ujian Aktif</div><div class="stat-value" id="valUjian">0</div><div class="stat-foot text-amber">● Berlangsung sekarang</div></div>
+        </section>
+        <section class="table-card">
+          <div class="table-header"><h2>Monitoring Live Ujian</h2><div class="live-pill"><span class="dot"></span> <span id="liveStatus">Live • Update setiap 5 detik</span></div></div>
+          <table><thead><tr><th>No</th><th>Nama Ujian</th><th>Ruangan</th><th>Peserta</th><th>Progress</th><th>Status</th><th>Token</th></tr></thead><tbody id="dashboardUjianBody"></tbody></table>
+        </section>
+      </div>
+
+      <!-- 1. DATA SISWA: TAMBAH / EDIT / HAPUS -->
+      <div id="view-siswa-data" class="view-section">
+        <div class="page-title"><h1>Data Siswa — Tambah Data</h1><p>Kelola NISN (Username), Nomor Peserta, Password, dan data peserta ujian</p></div>
+        <section class="table-card">
+          <form class="form-inline" id="siswaForm" onsubmit="saveSiswa(event)">
+            <input type="hidden" name="id" id="siswaId" />
+            <input name="nama" id="siswaNama" placeholder="Nama Lengkap" required />
+            <input name="nisn" id="siswaNisn" placeholder="NISN (Username)" required />
+            <input name="nomor_peserta" id="siswaNoPeserta" placeholder="Nomor Peserta (mis: 18-013-121-8)" required />
+            <input name="kelas" id="siswaKelas" placeholder="Kelas (mis: X-2)" required />
+            <input name="ruang" id="siswaRuang" placeholder="Ruang (mis: 03)" required />
+            <input name="password" id="siswaPass" placeholder="Password (default: 123456)" />
+            <button type="submit" class="btn btn-primary" id="siswaSubmitBtn">+ Tambah Siswa</button>
+            <button type="button" class="btn btn-secondary" id="siswaCancelBtn" style="display:none;" onclick="resetSiswaForm()">Batal</button>
+          </form>
+          <table>
+            <thead>
+              <tr><th>No</th><th>Foto</th><th>Nama</th><th>NISN (Username)</th><th>Nomor Peserta</th><th>Kelas</th><th>Ruang</th><th>Password</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="siswaBody"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- 2. DATA SISWA: UPLOAD FOTO PESERTA -->
+      <div id="view-siswa-foto" class="view-section">
+        <div class="page-title"><h1>Foto Peserta</h1><p>Upload foto siswa di sini — otomatis tampil di kotak Pas Photo 2×3 Kartu Peserta</p></div>
+        <section class="table-card">
+          <div class="foto-grid" id="fotoGrid"></div>
+        </section>
+      </div>
+
+      <!-- 3. DATA SISWA: KARTU PESERTA SIAP CETAK -->
+      <div id="view-siswa-kartu" class="view-section">
+        <div class="page-title"><h1>Kartu Peserta Ujian</h1><p>Format resmi dengan logo presisi, TTD & stempel proporsional, NISN (Username), dan Password</p></div>
+        <section class="table-card">
+          <div class="table-header no-print">
+            <h2>Preview Kartu Peserta</h2>
+            <div class="action-group">
+              <button class="btn btn-outline" onclick="openPrintModal()">⚙️ Pengaturan &amp; Cetak Kartu</button>
+              <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak Langsung</button>
+            </div>
+          </div>
+          <div class="cards-grid" id="kartuGrid"></div>
+        </section>
+      </div>
+
+      <!-- GURU -->
+      <div id="view-guru" class="view-section">
+        <div class="page-title"><h1>Data Guru / Pengawas</h1><p>Tambah atau hapus daftar guru pengawas ujian</p></div>
+        <section class="table-card">
+          <form class="form-inline" onsubmit="submitForm(event, 'add_guru')">
+            <input name="nama" placeholder="Nama Guru" required />
+            <input name="mapel" placeholder="Mata Pelajaran" required />
+            <select name="status"><option value="Aktif">Aktif</option><option value="Tidak Aktif">Tidak Aktif</option></select>
+            <button type="submit" class="btn btn-primary">+ Tambah Guru</button>
+          </form>
+          <table><thead><tr><th>No</th><th>Nama Guru</th><th>Mapel</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="guruBody"></tbody></table>
+        </section>
+      </div>
+
+      <!-- RUANG -->
+      <div id="view-ruang" class="view-section">
+        <div class="page-title"><h1>Data Ruang Ujian</h1><p>Atur ketersediaan laboratorium dan ruang ujian</p></div>
+        <section class="table-card">
+          <form class="form-inline" onsubmit="submitForm(event, 'add_ruang')">
+            <input name="nama_ruang" placeholder="Nama Ruang (mis: Lab Komputer 1)" required />
+            <input name="kapasitas" type="number" placeholder="Kapasitas" required />
+            <select name="status"><option value="Tersedia">Tersedia</option><option value="Dipakai">Dipakai</option></select>
+            <button type="submit" class="btn btn-primary">+ Tambah Ruang</button>
+          </form>
+          <table><thead><tr><th>No</th><th>Nama Ruang</th><th>Kapasitas</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ruangBody"></tbody></table>
+        </section>
+      </div>
+
+      <!-- UJIAN -->
+      <div id="view-ujian" class="view-section">
+        <div class="page-title"><h1>Manajemen Ujian</h1><p>Buat jadwal ujian baru beserta token otomatis untuk siswa</p></div>
+        <section class="table-card">
+          <form class="form-inline" onsubmit="submitForm(event, 'add_ujian')">
+            <input name="nama_ujian" placeholder="Nama Ujian (mis: TKA Matematika — Paket A)" required />
+            <input name="ruangan" placeholder="Ruangan (mis: Ruang 05 — Lab 1)" required />
+            <input name="total_peserta" type="number" placeholder="Total Peserta" required />
+            <select name="status"><option value="Berlangsung">Berlangsung</option><option value="Hampir Selesai">Hampir Selesai</option><option value="Selesai">Selesai</option></select>
+            <button type="submit" class="btn btn-primary">+ Buat Ujian</button>
+          </form>
+          <table><thead><tr><th>No</th><th>Nama Ujian</th><th>Ruangan</th><th>Peserta</th><th>Token</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ujianBody"></tbody></table>
+        </section>
+      </div>
+
+      <!-- MONITORING PELANGGARAN -->
+      <div id="view-monitoring" class="view-section">
+        <div class="page-title"><h1>Monitoring Live &amp; Log Pelanggaran</h1><p>Catatan otomatis jika siswa pindah tab atau keluar layar penuh</p></div>
+        <section class="table-card">
+          <div class="table-header"><h2>Log Anti-Nyontek Terbaru</h2><div class="live-pill"><span class="dot"></span> Realtime</div></div>
+          <table><thead><tr><th>Waktu</th><th>NISN</th><th>Nama Siswa</th><th>Ujian</th><th>Jenis Pelanggaran</th></tr></thead><tbody id="logBody"></tbody></table>
+        </section>
+      </div>
+
+      <!-- PENGATURAN -->
+      <div id="view-pengaturan" class="view-section">
+        <div class="page-title"><h1>Pengaturan Sistem</h1><p>Status koneksi backend Google Apps Script</p></div>
+        <section class="table-card">
+          <p style="font-size:14px;line-height:1.8;">
+            <strong>Status API URL:</strong> <span id="apiInfo"></span><br>
+            <strong>Header Tab <code>Siswa</code>:</strong> <code>id | nama | nisn | nomor_peserta | kelas | ruang | password | foto</code>
+          </p>
+        </section>
+      </div>
+
+      <footer>Sistem CBT TKA • Versi 2.7.0 • © 2026</footer>
+    </main>
+  </div>
+
+  <!-- MODAL CETAK KARTU PESERTA UJIAN -->
+  <div class="modal-overlay" id="printModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>🖨️ Cetak Kartu Peserta Ujian</span>
+        <button class="modal-close" onclick="closePrintModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="m-row">
+          <label>Jenjang</label>
+          <select id="cfgJenjang"><option>SMA/MA</option><option>SMK</option><option>SMP/MTs</option><option>SD/MI</option></select>
+        </div>
+        <div class="m-row"><label>Provinsi</label><input id="cfgProvinsi" placeholder="02. JAWA BARAT" /></div>
+        <div class="m-row"><label>Kota/Kabupaten</label><input id="cfgKabupaten" placeholder="18. KAB. INDRAMAYU" /></div>
+        <div class="m-row"><label>Nama Sekolah</label><input id="cfgSekolah" placeholder="SMA NEGERI 1 LOSARANG" /></div>
+        <div class="m-row"><label>Nama Ujian (Watermark)</label><input id="cfgUjian" placeholder="PENILAIAN SUMATIF AKHIR JENJANG" /></div>
+        <div class="m-row"><label>Tahun Pelajaran</label><input id="cfgTapel" placeholder="2026/2027" /></div>
+        <div class="m-row">
+          <label>Penandatanganan</label>
+          <select id="cfgPenandatangan"><option>Satuan Pendidikan</option><option>Cabang Dinas</option><option>Dinas Pendidikan</option></select>
+        </div>
+        <div class="m-row"><label>Jabatan</label><input id="cfgJabatan" placeholder="Kepala Sekolah" /></div>
+        <div class="m-row"><label>Nama Kepsek</label><input id="cfgKepsek" placeholder="ADE SUMANTRI, S.Pd." /></div>
+        <div class="m-row"><label>NIP Kepsek</label><input id="cfgNip" placeholder="197604042002121002" /></div>
+        <div class="m-row"><label>Tanggal Cetak</label><input id="cfgTanggal" type="date" /></div>
+        <div class="m-row"><label>Kota</label><input id="cfgKota" placeholder="Losarang" /></div>
+        <div class="m-row">
+          <label>Template TTD &amp; Stempel</label>
+          <div class="m-file">
+            <input type="text" id="cfgTtdName" readonly placeholder="Upload PNG/JPG TTD + Stempel Kepsek" />
+            <label class="m-browse">📁 Browse<input type="file" accept="image/*" style="display:none;" onchange="uploadCardAsset(event, 'ttd', 'cfgTtdName')" /></label>
+          </div>
+        </div>
+        <div class="m-row">
+          <label>Ukuran TTD &amp; Stempel</label>
+          <div class="m-range">
+            <input type="range" id="cfgTtdSize" min="50" max="135" value="88" oninput="document.getElementById('ttdSizeLbl').textContent=this.value+'px'" />
+            <span id="ttdSizeLbl">88px</span>
+          </div>
+        </div>
+        <div class="m-row">
+          <label>Logo Kiri (Prov Jabar)</label>
+          <div class="m-file">
+            <input type="text" id="cfgLogoKiriName" readonly placeholder="Upload Logo Prov Jabar" />
+            <label class="m-browse">📁 Browse<input type="file" accept="image/*" style="display:none;" onchange="uploadCardAsset(event, 'logoKiri', 'cfgLogoKiriName')" /></label>
+          </div>
+        </div>
+        <div class="m-row">
+          <label>Logo Kanan (Sekolah)</label>
+          <div class="m-file">
+            <input type="text" id="cfgLogoKananName" readonly placeholder="Upload Logo Sekolah" />
+            <label class="m-browse">📁 Browse<input type="file" accept="image/*" style="display:none;" onchange="uploadCardAsset(event, 'logoKanan', 'cfgLogoKananName')" /></label>
+          </div>
+        </div>
+
+        <div class="modal-table-wrap">
+          <table>
+            <thead>
+              <tr><th style="width:36px;"><input type="checkbox" checked onclick="this.checked=true" /></th><th>Kode</th><th>Nama Sekolah</th><th>Daftar</th><th>Lengkap</th><th>Akreditasi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><input type="checkbox" checked /></td><td>0013</td><td id="tblNamaSekolah">0013. SMA NEGERI 1 LOSARANG</td><td id="tblDaftar">0</td><td id="tblLengkap">0</td><td>Terakreditasi A</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="saveCardConfig(false)">💾 Simpan Pengaturan</button>
+        <button class="btn btn-primary" onclick="saveCardConfig(true)">🖨️ Cetak</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // TEMPEL WEB APP URL GOOGLE APPS SCRIPT ANDA DI SINI:
+    const API_URL = "";
+
+    let state = { siswa: [], guru: [], ruang: [], liveUjian: [], pelanggaran: [] };
+
+    const DEFAULT_CFG = {
+      jenjang: 'SMA/MA',
+      provinsi: '02. JAWA BARAT',
+      kabupaten: '18. KAB. INDRAMAYU',
+      sekolah: 'SMA NEGERI 1 LOSARANG',
+      ujian: 'PENILAIAN SUMATIF AKHIR JENJANG',
+      tapel: '2026/2027',
+      penandatangan: 'Satuan Pendidikan',
+      jabatan: 'Kepala Sekolah',
+      kepsek: 'ADE SUMANTRI, S.Pd.',
+      nip: '197604042002121002',
+      tanggal: new Date().toISOString().slice(0, 10),
+      kota: 'Losarang',
+      ttd: '', ttdName: '', ttdSize: 88,
+      logoKiri: '', logoKiriName: '',
+      logoKanan: '', logoKananName: ''
+    };
+
+    function getCardCfg() {
+      try { return { ...DEFAULT_CFG, ...JSON.parse(localStorage.getItem('cbt_card_cfg') || '{}') }; }
+      catch (e) { return { ...DEFAULT_CFG }; }
+    }
+    function setCardCfg(cfg) { localStorage.setItem('cbt_card_cfg', JSON.stringify(cfg)); }
+
+    function formatTanggalID(isoDate) {
+      if (!isoDate) return '-';
+      const d = new Date(isoDate + 'T00:00:00');
+      if (isNaN(d)) return isoDate;
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function openPrintModal() {
+      const cfg = getCardCfg();
+      document.getElementById('cfgJenjang').value = cfg.jenjang;
+      document.getElementById('cfgProvinsi').value = cfg.provinsi;
+      document.getElementById('cfgKabupaten').value = cfg.kabupaten;
+      document.getElementById('cfgSekolah').value = cfg.sekolah;
+      document.getElementById('cfgUjian').value = cfg.ujian;
+      document.getElementById('cfgTapel').value = cfg.tapel;
+      document.getElementById('cfgPenandatangan').value = cfg.penandatangan;
+      document.getElementById('cfgJabatan').value = cfg.jabatan;
+      document.getElementById('cfgKepsek').value = cfg.kepsek;
+      document.getElementById('cfgNip').value = cfg.nip;
+      document.getElementById('cfgTanggal').value = cfg.tanggal;
+      document.getElementById('cfgKota').value = cfg.kota;
+      document.getElementById('cfgTtdSize').value = cfg.ttdSize || 88;
+      document.getElementById('ttdSizeLbl').textContent = (cfg.ttdSize || 88) + 'px';
+      document.getElementById('cfgTtdName').value = cfg.ttdName || (cfg.ttd ? 'TTD tersimpan' : '');
+      document.getElementById('cfgLogoKiriName').value = cfg.logoKiriName || (cfg.logoKiri ? 'Logo kiri tersimpan' : '');
+      document.getElementById('cfgLogoKananName').value = cfg.logoKananName || (cfg.logoKanan ? 'Logo kanan tersimpan' : '');
+      document.getElementById('tblNamaSekolah').textContent = '0013. ' + cfg.sekolah;
+      document.getElementById('tblDaftar').textContent = state.siswa.length;
+      document.getElementById('tblLengkap').textContent = state.siswa.filter(s => s.foto).length;
+      document.getElementById('printModal').classList.add('open');
+    }
+
+    function closePrintModal() { document.getElementById('printModal').classList.remove('open'); }
+
+    function uploadCardAsset(e, key, nameInputId) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const cfg = getCardCfg();
+        cfg[key] = ev.target.result;
+        cfg[key + 'Name'] = file.name;
+        setCardCfg(cfg);
+        document.getElementById(nameInputId).value = file.name;
+        renderAll();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCardConfig(doPrint) {
+      const cfg = getCardCfg();
+      cfg.jenjang = document.getElementById('cfgJenjang').value;
+      cfg.provinsi = document.getElementById('cfgProvinsi').value.trim();
+      cfg.kabupaten = document.getElementById('cfgKabupaten').value.trim();
+      cfg.sekolah = document.getElementById('cfgSekolah').value.trim();
+      cfg.ujian = document.getElementById('cfgUjian').value.trim();
+      cfg.tapel = document.getElementById('cfgTapel').value.trim();
+      cfg.penandatangan = document.getElementById('cfgPenandatangan').value;
+      cfg.jabatan = document.getElementById('cfgJabatan').value.trim();
+      cfg.kepsek = document.getElementById('cfgKepsek').value.trim();
+      cfg.nip = document.getElementById('cfgNip').value.trim();
+      cfg.tanggal = document.getElementById('cfgTanggal').value;
+      cfg.kota = document.getElementById('cfgKota').value.trim();
+      cfg.ttdSize = Number(document.getElementById('cfgTtdSize').value) || 88;
+      setCardCfg(cfg);
+      renderAll();
+      closePrintModal();
+      if (doPrint) setTimeout(() => window.print(), 250);
+    }
+
+    function buildWatermarkHTML(text) {
+      const t = esc((text || 'UJIAN CBT').toUpperCase());
+      const line = `${t} &nbsp; ${t} &nbsp; ${t} &nbsp; ${t}`;
+      return Array.from({ length: 18 }, () => `<div>${line}</div>`).join(''); }  function toggleSiswaMenu() { document.getElementById('siswaSubmenu').classList.toggle('open'); document.getElementById('siswaChevron').classList.toggle('rotate'); }  function switchView(name) { document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === name)); document.querySelectorAll('.sub-item').forEach(el => el.classList.toggle('active', el.dataset.view === name)); document.querySelectorAll('.view-section').forEach(el => el.classList.toggle('active', el.id === 'view-' + name)); if (name.startsWith('siswa-')) { document.getElementById('siswaSubmenu').classList.add('open'); document.getElementById('siswaChevron').classList.add('rotate'); } }  function fmt(n) { return Number(n \vert{}\vert{} 0).toLocaleString('id-ID'); } function q() { return document.getElementById('searchInput').value.toLowerCase(); } function esc(str) { return String(str \vert{}\vert{} '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); } function getNisn(s) { return s.nisn \vert{}\vert{} s.nis \vert{}\vert{} ''; }  function renderAll() { const term = q(); const cfg = getCardCfg();  // Dashboard Ujian const uFiltered = state.liveUjian.filter(u => String(u.nama_ujian \vert{}\vert{} '').toLowerCase().includes(term) \vert{}\vert{} String(u.ruangan \vert{}\vert{} '').toLowerCase().includes(term)); document.getElementById('dashboardUjianBody').innerHTML = uFiltered.length ? uFiltered.map((u, i) => { const isHampir = String(u.status).toLowerCase().includes('hampir'); return `<tr><td>${i+1}</td><td><strong>${esc(u.nama_ujian)}</strong></td><td>${esc(u.ruangan)}</td><td>${u.peserta_aktif \vert{}\vert{} 0}/${u.total_peserta || 0}</td><td><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${u.progress \vert{}\vert{} 0}\%"></div></div><span>${u.progress || 0}%</span></div></td><td><span class="badge ${isHampir ? 'badge-amber' : 'badge-green'}">${esc(u.status)}</span></td><td><strong>${esc(u.token || '-')}</strong></td></tr>`;
+      }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b;">Tidak ada data ujian ditemukan.</td></tr>';
+
+      // Filter Siswa
+      const sFiltered = state.siswa.filter(s =>
+        String(s.nama || '').toLowerCase().includes(term) ||
+        String(getNisn(s)).toLowerCase().includes(term) ||
+        String(s.nomor_peserta || '').toLowerCase().includes(term) ||
+        String(s.kelas || '').toLowerCase().includes(term)
+      );
+
+      // 1. Tabel Siswa
+      document.getElementById('siswaBody').innerHTML = sFiltered.length ? sFiltered.map((s, i) => `
+        <tr>
+          <td>${i+1}</td>
+          <td>${s.foto ? `<img src="${s.foto}" class="foto-thumb" alt="Foto" />` : `<div class="foto-thumb" style="display:grid;place-items:center;font-size:10px;color:#64748b;">-</div>`}</td>
+          <td><strong>${esc(s.nama)}</strong></td>
+          <td>${esc(getNisn(s))}</td>
+          <td>${esc(s.nomor_peserta || '-')}</td>
+          <td>${esc(s.kelas)}</td>
+          <td>${esc(s.ruang)}</td>
+          <td><code>${esc(s.password || '123456')}</code></td>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-amber" onclick="editSiswa('${s.id}')">Edit</button>
+              <button class="btn btn-danger" onclick="deleteRow('Siswa', '${s.id}')">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="9" style="text-align:center;color:#64748b;">Belum ada data siswa.</td></tr>';
+
+      // 2. Grid Foto Peserta
+      document.getElementById('fotoGrid').innerHTML = sFiltered.length ? sFiltered.map(s => `
+        <div class="foto-card">
+          <div class="foto-box">${s.foto ? `<img src="${s.foto}" alt="Foto" />` : `Belum ada<br>foto`}</div>
+          <div>
+            <div style="font-weight:700;font-size:13.5px;">${esc(s.nama)}</div>
+            <div style="font-size:11.5px;color:#64748b;">NISN: ${esc(getNisn(s))} •${esc(s.kelas)}</div>
+          </div>
+          <label class="btn btn-primary" style="display:inline-block;">
+            📤 Upload Foto
+            <input type="file" accept="image/*" style="display:none;" onchange="handleUploadFoto(event, '${s.id}')" />
+          </label>
+        </div>
+      `).join('') : '<p style="color:#64748b;">Tambahkan data siswa terlebih dahulu di menu <strong>Tambah Data</strong>.</p>';
+
+      // 3. Kartu Peserta Format Resmi
+      const wmHTML = buildWatermarkHTML(cfg.ujian);
+      const tglText = formatTanggalID(cfg.tanggal);
+      const ttdH = Number(cfg.ttdSize) || 88;
+      document.getElementById('kartuGrid').innerHTML = sFiltered.length ? sFiltered.map(s => `
+        <div class="kp-card">
+          <div class="kp-header">
+            <div class="kp-logo">${cfg.logoKiri ? `<img src="${cfg.logoKiri}" alt="Logo Prov Jabar" />` : `LOGO<br>JABAR`}</div>
+            <div class="kp-title">
+              <div class="t1">KARTU PESERTA</div>
+              <div class="t2">${esc(cfg.ujian)}</div>
+              <div class="t3">${esc(cfg.sekolah)}</div>
+              <div class="t4">TAHUN PELAJARAN ${esc(cfg.tapel)}</div>
+            </div>
+            <div class="kp-logo">${cfg.logoKanan ? `<img src="${cfg.logoKanan}" alt="Logo Sekolah" />` : `LOGO<br>SEKOLAH`}</div>
+          </div>
+          <div class="kp-body">
+            <div class="kp-watermark">${wmHTML}</div>
+            <div class="kp-content">
+              <table class="kp-table">
+                <tr><td class="lbl">NISN (Username)</td><td class="sep">:</td><td><strong>${esc(getNisn(s))}</strong></td></tr>
+                <tr><td class="lbl">Nomor Peserta</td><td class="sep">:</td><td>${esc(s.nomor_peserta || getNisn(s))}</td></tr>
+                <tr><td class="lbl">Nama</td><td class="sep">:</td><td>${esc(String(s.nama || '').toUpperCase())}</td></tr>
+                <tr><td class="lbl">Kelas</td><td class="sep">:</td><td>${esc(s.kelas)}</td></tr>
+                <tr><td class="lbl">Ruang</td><td class="sep">:</td><td>${esc(s.ruang)}</td></tr>
+                <tr><td class="lbl">Password</td><td class="sep">:</td><td><strong>${esc(s.password || '123456')}</strong></td></tr>
+              </table>
+              <div class="kp-bottom">
+                <div class="kp-photo">${s.foto ? `<img src="${s.foto}" alt="Pas Photo" />` : `Pas Photo<br>2 x 3`}</div>
+                <div class="kp-sign">
+                  <div>${esc(cfg.kota)},${esc(tglText)}</div>
+                  <div>${esc(cfg.jabatan)},</div>
+                  <div class="kp-sign-img">${cfg.ttd ? `<img src="${cfg.ttd}" style="height:${ttdH}px;" alt="TTD &amp; Stempel" />` : ''}</div>
+                  <div class="kp-sign-name">${esc(cfg.kepsek)}</div>
+                  <div class="kp-sign-nip">NIP. ${esc(cfg.nip)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('') : '<p style="color:#64748b;">Belum ada data siswa untuk dicetak kartunya.</p>';
+
+      // Guru
+      const gFiltered = state.guru.filter(g => String(g.nama || '').toLowerCase().includes(term) || String(g.mapel || '').toLowerCase().includes(term));
+      document.getElementById('guruBody').innerHTML = gFiltered.length ? gFiltered.map((g, i) => `
+        <tr><td>${i+1}</td><td><strong>${esc(g.nama)}</strong></td><td>${esc(g.mapel)}</td><td><span class="badge badge-green">${esc(g.status)}</span></td><td><button class="btn btn-danger" onclick="deleteRow('Guru', '${g.id}')">Hapus</button></td></tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada data guru.</td></tr>';
+
+      // Ruang
+      const rFiltered = state.ruang.filter(r => String(r.nama_ruang || '').toLowerCase().includes(term));
+      document.getElementById('ruangBody').innerHTML = rFiltered.length ? rFiltered.map((r, i) => `
+        <tr><td>${i+1}</td><td><strong>${esc(r.nama_ruang)}</strong></td><td>${esc(r.kapasitas)}</td><td><span class="badge ${String(r.status).toLowerCase()==='tersedia'?'badge-green':'badge-amber'}">${esc(r.status)}</span></td><td><button class="btn btn-danger" onclick="deleteRow('Ruang', '${r.id}')">Hapus</button></td></tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada data ruang.</td></tr>';
+
+      // Ujian
+      document.getElementById('ujianBody').innerHTML = uFiltered.length ? uFiltered.map((u, i) => `
+        <tr><td>${i+1}</td><td><strong>${esc(u.nama_ujian)}</strong></td><td>${esc(u.ruangan)}</td><td>${esc(u.total_peserta)}</td><td><strong>${esc(u.token || '-')}</strong></td><td><span class="badge badge-green">${esc(u.status)}</span></td><td><button class="btn btn-danger" onclick="deleteRow('Ujian', '${u.id}')">Hapus</button></td></tr>
+      `).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b;">Belum ada data ujian.</td></tr>';
+
+      // Log Pelanggaran
+      document.getElementById('logBody').innerHTML = state.pelanggaran.length ? state.pelanggaran.map(p => `
+        <tr>

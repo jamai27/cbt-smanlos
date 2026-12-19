@@ -528,8 +528,10 @@
       </div>
       <div class="modal-body">
         <div class="m-row">
-          <label>Jenjang</label>
-          <select id="cfgJenjang"><option>SMA/MA</option><option>SMK</option><option>SMP/MTs</option><option>SD/MI</option></select>
+          <label>Filter Kelas Cetak</label>
+          <select id="cfgKelasFilter" onchange="updateModalCount()">
+            <option value="">-- Semua Kelas --</option>
+          </select>
         </div>
         <div class="m-row"><label>Provinsi</label><input id="cfgProvinsi" placeholder="02. JAWA BARAT" /></div>
         <div class="m-row"><label>Kota/Kabupaten</label><input id="cfgKabupaten" placeholder="18. KAB. INDRAMAYU" /></div>
@@ -629,6 +631,13 @@
       return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
+  function updateModalCount() {
+      const k = document.getElementById('cfgKelasFilter').value;
+      const list = k ? state.siswa.filter(s => String(s.kelas || '').trim() === k) : state.siswa;
+      document.getElementById('tblDaftar').textContent = list.length;
+      document.getElementById('tblLengkap').textContent = list.filter(s => s.foto).length;
+    }
+
     function openPrintModal() {
       const cfg = getCardCfg();
       document.getElementById('cfgJenjang').value = cfg.jenjang;
@@ -649,31 +658,21 @@
       document.getElementById('cfgLogoKiriName').value = cfg.logoKiriName || (cfg.logoKiri ? 'Logo kiri tersimpan' : '');
       document.getElementById('cfgLogoKananName').value = cfg.logoKananName || (cfg.logoKanan ? 'Logo kanan tersimpan' : '');
       document.getElementById('tblNamaSekolah').textContent = '0013. ' + cfg.sekolah;
-      document.getElementById('tblDaftar').textContent = state.siswa.length;
-      document.getElementById('tblLengkap').textContent = state.siswa.filter(s => s.foto).length;
+
+      // Isi dropdown Kelas otomatis dari data siswa
+      const kelasList = [...new Set(state.siswa.map(s => String(s.kelas || '').trim()).filter(Boolean))].sort();
+      const sel = document.getElementById('cfgKelasFilter');
+      sel.innerHTML = `<option value="">-- Semua Kelas --</option>` +
+        kelasList.map(k => `<option value="${esc(k)}" ${cfg.kelasFilter === k ? 'selected' : ''}>${esc(k)}</option>`).join('');
+
+      updateModalCount();
       document.getElementById('printModal').classList.add('open');
-    }
-
-    function closePrintModal() { document.getElementById('printModal').classList.remove('open'); }
-
-    function uploadCardAsset(e, key, nameInputId) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const cfg = getCardCfg();
-        cfg[key] = ev.target.result;
-        cfg[key + 'Name'] = file.name;
-        setCardCfg(cfg);
-        document.getElementById(nameInputId).value = file.name;
-        renderAll();
-      };
-      reader.readAsDataURL(file);
     }
 
     function saveCardConfig(doPrint) {
       const cfg = getCardCfg();
       cfg.jenjang = document.getElementById('cfgJenjang').value;
+      cfg.kelasFilter = document.getElementById('cfgKelasFilter').value;
       cfg.provinsi = document.getElementById('cfgProvinsi').value.trim();
       cfg.kabupaten = document.getElementById('cfgKabupaten').value.trim();
       cfg.sekolah = document.getElementById('cfgSekolah').value.trim();

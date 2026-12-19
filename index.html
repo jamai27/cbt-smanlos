@@ -8,127 +8,58 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy-dark: #1d2647;
-      --navy-top: #263159;
-      --navy-active: #34447c;
-      --bg-main: #c7d1dc;
-      --card-bg: #f6f8fb;
-      --text-main: #182035;
-      --text-muted: #5f6c80;
-      --blue-accent: #3b63d9;
-      --green: #16a34a;
-      --amber: #b48216;
-      --red: #dc2626;
-      --border: #dde4ed;
+      --navy-dark: #1d2647; --navy-top: #263159; --bg-main: #c7d1dc;
+      --card-bg: #f6f8fb; --text-main: #182035; --text-muted: #5f6c80;
+      --green: #16a34a; --amber: #b48216; --red: #dc2626; --border: #dde4ed;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background: var(--bg-main); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; }
 
-    /* Topbar */
-    .topbar {
-      height: 62px; background: var(--navy-top); color: #fff;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 24px; position: sticky; top: 0; z-index: 20;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
-    }
+    .topbar { height: 62px; background: var(--navy-top); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
-    .brand-icon {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: linear-gradient(135deg, #60a5fa, #3b5bdb);
-      display: grid; place-items: center; font-size: 15px;
-    }
+    .brand-icon { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #60a5fa, #3b5bdb); display: grid; place-items: center; font-size: 15px; }
     .topbar-right { display: flex; align-items: center; gap: 18px; }
-    .search-box {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 8px; padding: 7px 12px; display: flex; align-items: center; gap: 8px;
-    }
-    .search-box input {
-      background: transparent; border: none; color: #fff; outline: none; width: 220px; font-size: 13px;
-    }
+    .search-box { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; }
+    .search-box input { background: transparent; border: none; color: #fff; outline: none; width: 220px; font-size: 13px; }
     .search-box input::placeholder { color: #cbd5e1; }
     .notif { position: relative; cursor: pointer; font-size: 18px; }
-    .notif-badge {
-      position: absolute; top: -6px; right: -8px; background: #ef4444; color: #fff;
-      font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 99px;
-    }
-    .profile { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; cursor: pointer; }
-    .avatar {
-      width: 32px; height: 32px; border-radius: 50%; background: #4f46e5;
-      display: grid; place-items: center; font-size: 12px; font-weight: 700;
-    }
+    .notif-badge { position: absolute; top: -6px; right: -8px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 99px; }
+    .profile { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #4f46e5; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 
-    /* Layout */
     .app-body { display: flex; flex: 1; }
-
-    /* Sidebar */
-    .sidebar {
-      width: 225px; background: var(--navy-dark); color: #cbd5e1;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 20px 14px; flex-shrink: 0;
-    }
-    .menu-label {
-      font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px;
-      color: #64748b; padding: 0 12px 10px; font-weight: 600;
-    }
+    .sidebar { width: 225px; background: var(--navy-dark); color: #cbd5e1; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 14px; flex-shrink: 0; }
+    .menu-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; padding: 0 12px 10px; font-weight: 600; }
     .nav-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .nav-item {
-      display: flex; align-items: center; gap: 11px; padding: 10px 12px;
-      border-radius: 8px; font-size: 13.5px; cursor: pointer; transition: 0.2s;
-    }
+    .nav-item { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; cursor: pointer; transition: 0.2s; }
     .nav-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
-    .nav-item.active {
-      background: linear-gradient(90deg, #3b5bdb, #2b4594);
-      color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(59,91,219,0.3);
-    }
-    .logout {
-      margin-top: 20px; padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.1);
-      color: #f87171; font-size: 13.5px; font-weight: 500; cursor: pointer;
-    }
+    .nav-item.active { background: linear-gradient(90deg, #3b5bdb, #2b4594); color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(59,91,219,0.3); }
+    .logout { margin-top: 20px; padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.1); color: #f87171; font-size: 13.5px; font-weight: 500; cursor: pointer; }
 
-    /* Main Content */
     .main { flex: 1; padding: 26px 28px; display: flex; flex-direction: column; gap: 22px; overflow-x: auto; }
     .page-title h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
     .page-title p { font-size: 13px; color: #3b475c; margin-top: 4px; }
+    .view-section { display: none; flex-direction: column; gap: 22px; }
+    .view-section.active { display: flex; }
 
-    /* KPI Cards */
     .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 18px; }
-    .stat-card {
-      background: var(--card-bg); border-radius: 14px; padding: 18px 20px;
-      box-shadow: 0 4px 16px rgba(15,23,42,0.06); display: flex; flex-direction: column; gap: 10px;
-    }
+    .stat-card { background: var(--card-bg); border-radius: 14px; padding: 18px 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); display: flex; flex-direction: column; gap: 10px; }
     .stat-head { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: #334155; }
-    .stat-icon {
-      width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 16px;
-    }
-    .bg-blue { background: #2563eb; }
-    .bg-teal { background: #0f766e; }
-    .bg-purple { background: #7e22ce; }
-    .bg-green { background: #15803d; }
+    .stat-icon { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 16px; }
+    .bg-blue { background: #2563eb; } .bg-teal { background: #0f766e; } .bg-purple { background: #7e22ce; } .bg-green { background: #15803d; }
     .stat-value { font-size: 36px; font-weight: 800; text-align: center; letter-spacing: -1px; color: #111827; }
     .stat-foot { font-size: 12px; font-weight: 600; text-align: center; }
-    .text-green { color: var(--green); }
-    .text-amber { color: var(--amber); }
+    .text-green { color: var(--green); } .text-amber { color: var(--amber); }
 
-    /* Table Card */
-    .table-card {
-      background: var(--card-bg); border-radius: 14px; padding: 20px 22px;
-      box-shadow: 0 4px 16px rgba(15,23,42,0.06);
-    }
+    .table-card { background: var(--card-bg); border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); }
     .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
     .table-header h2 { font-size: 18px; font-weight: 700; }
-    .live-pill {
-      background: #e6f6ec; color: #15803d; font-size: 12px; font-weight: 600;
-      padding: 5px 12px; border-radius: 99px; display: flex; align-items: center; gap: 6px;
-    }
+    .live-pill { background: #e6f6ec; color: #15803d; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 99px; display: flex; align-items: center; gap: 6px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 1.6s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th {
-      text-align: left; padding: 10px 12px; color: var(--text-muted);
-      font-weight: 600; border-bottom: 1px solid var(--border);
-    }
+    th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--border); }
     td { padding: 13px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
 
@@ -136,208 +67,266 @@
     .progress-bar { width: 80px; height: 9px; background: #dbe3ee; border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #2563eb); border-radius: 99px; }
 
-    .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 6px;
-      font-size: 11.5px; font-weight: 700; color: #fff;
-    }
-    .badge-green { background: #16a34a; }
-    .badge-amber { background: #a87b16; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; color: #fff; }
+    .badge-green { background: #16a34a; } .badge-amber { background: #a87b16; } .badge-red { background: #dc2626; }
 
-    .btn-lihat {
-      background: var(--navy-dark); color: #fff; border: none; padding: 6px 14px;
-      border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .btn-lihat.amber { background: #a87b16; }
-    .btn-lihat:hover { opacity: 0.9; }
+    .btn { background: var(--navy-dark); color: #fff; border: none; padding: 7px 14px; border-radius: 7px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: #2563eb; }
+    .btn-danger { background: #dc2626; padding: 5px 10px; font-size: 11.5px; }
+    .btn-amber { background: #a87b16; }
+
+    .form-inline { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; background: #edf2f7; padding: 14px; border-radius: 10px; }
+    .form-inline input, .form-inline select { padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; background: #fff; flex: 1; min-width: 140px; }
 
     footer { text-align: center; font-size: 11.5px; color: #475569; margin-top: auto; padding-top: 8px; }
-
-    @media (max-width: 960px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .sidebar { display: none; }
-      .search-box input { width: 140px; }
-    }
+    @media (max-width: 960px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .sidebar { width: 70px; } .sidebar span.label, .menu-label { display: none; } }
   </style>
 </head>
 <body>
-
-  <!-- Topbar -->
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">✓</div>
-      <span>Sistem CBT • TKA</span>
-    </div>
+    <div class="brand"><div class="brand-icon">✓</div><span>Sistem CBT • TKA</span></div>
     <div class="topbar-right">
-      <div class="search-box">
-        <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Cari siswa, ujian, atau ruangan..." oninput="filterTable()" />
-      </div>
-      <div class="notif" title="Pelanggaran terdeteksi" onclick="alert('Cek tab LogPelanggaran di Google Sheets untuk detail kecurangan.')">
-        🔔<span class="notif-badge" id="notifCount">3</span>
-      </div>
-      <div class="profile">
-        <div class="avatar">AD</div>
-        <span>Admin ⌄</span>
-      </div>
+      <div class="search-box"><span>🔍</span><input type="text" id="searchInput" placeholder="Cari siswa, ujian, atau ruangan..." oninput="renderAll()" /></div>
+      <div class="notif" title="Lihat Log Pelanggaran" onclick="switchView('monitoring')">🔔<span class="notif-badge" id="notifCount">0</span></div>
+      <div class="profile"><div class="avatar">AD</div><span>Admin ⌄</span></div>
     </div>
   </header>
 
   <div class="app-body">
-    <!-- Sidebar -->
     <aside class="sidebar">
       <div>
         <div class="menu-label">Menu Utama</div>
         <ul class="nav-list">
-          <li class="nav-item active">📊 Dashboard</li>
-          <li class="nav-item">👥 Siswa</li>
-          <li class="nav-item">🎓 Guru</li>
-          <li class="nav-item">🚪 Ruang</li>
-          <li class="nav-item">📋 Ujian</li>
-          <li class="nav-item">📈 Monitoring Live</li>
-          <li class="nav-item">📑 Hasil & Laporan</li>
-          <li class="nav-item">📚 Bank Soal</li>
-          <li class="nav-item">⚙️ Pengaturan</li>
+          <li class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">📊 <span class="label">Dashboard</span></li>
+          <li class="nav-item" data-view="siswa" onclick="switchView('siswa')">👥 <span class="label">Siswa</span></li>
+          <li class="nav-item" data-view="guru" onclick="switchView('guru')">🎓 <span class="label">Guru</span></li>
+          <li class="nav-item" data-view="ruang" onclick="switchView('ruang')">🚪 <span class="label">Ruang</span></li>
+          <li class="nav-item" data-view="ujian" onclick="switchView('ujian')">📋 <span class="label">Ujian</span></li>
+          <li class="nav-item" data-view="monitoring" onclick="switchView('monitoring')">📈 <span class="label">Monitoring Live</span></li>
+          <li class="nav-item" data-view="pengaturan" onclick="switchView('pengaturan')">⚙️ <span class="label">Pengaturan</span></li>
         </ul>
       </div>
-      <div class="logout">Logout</div>
+      <div class="logout" onclick="if(confirm('Yakin keluar dari dashboard?')) location.reload()">Logout</div>
     </aside>
 
-    <!-- Main -->
     <main class="main">
-      <div class="page-title">
-        <h1>Dashboard Admin</h1>
-        <p id="lastUpdated">Selamat datang — Ringkasan sistem CBT Versi TKA • Memuat data...</p>
+      <!-- DASHBOARD -->
+      <div id="view-dashboard" class="view-section active">
+        <div class="page-title">
+          <h1>Dashboard Admin</h1>
+          <p id="lastUpdated">Selamat datang — Ringkasan sistem CBT Versi TKA • Memuat data...</p>
+        </div>
+        <section class="stats-grid">
+          <div class="stat-card"><div class="stat-head"><div class="stat-icon bg-blue">👥</div> Total Siswa</div><div class="stat-value" id="valSiswa">0</div><div class="stat-foot text-green">↑ Data terverifikasi</div></div>
+          <div class="stat-card"><div class="stat-head"><div class="stat-icon bg-teal">🎓</div> Total Guru</div><div class="stat-value" id="valGuru">0</div><div class="stat-foot text-green">↑ Pengawas aktif</div></div>
+          <div class="stat-card"><div class="stat-head"><div class="stat-icon bg-purple">🏢</div> Total Ruang</div><div class="stat-value" id="valRuang">0</div><div class="stat-foot text-green" id="subRuang">0 ruang tersedia</div></div>
+          <div class="stat-card"><div class="stat-head"><div class="stat-icon bg-green">📋</div> Ujian Aktif</div><div class="stat-value" id="valUjian">0</div><div class="stat-foot text-amber">● Berlangsung sekarang</div></div>
+        </section>
+        <section class="table-card">
+          <div class="table-header"><h2>Monitoring Live Ujian</h2><div class="live-pill"><span class="dot"></span> <span id="liveStatus">Live • Update setiap 5 detik</span></div></div>
+          <table><thead><tr><th>No</th><th>Nama Ujian</th><th>Ruangan</th><th>Peserta</th><th>Progress</th><th>Status</th><th>Token</th></tr></thead><tbody id="dashboardUjianBody"></tbody></table>
+        </section>
       </div>
 
-      <!-- KPI Cards -->
-      <section class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-head"><div class="stat-icon bg-blue">👥</div> Total Siswa</div>
-          <div class="stat-value" id="valSiswa">1.248</div>
-          <div class="stat-foot text-green">↑ Data terverifikasi</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head"><div class="stat-icon bg-teal">🎓</div> Total Guru</div>
-          <div class="stat-value" id="valGuru">86</div>
-          <div class="stat-foot text-green">↑ Pengawas aktif</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head"><div class="stat-icon bg-purple">🏢</div> Total Ruang</div>
-          <div class="stat-value" id="valRuang">32</div>
-          <div class="stat-foot text-green" id="subRuang">28 ruang tersedia</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-head"><div class="stat-icon bg-green">📋</div> Ujian Aktif</div>
-          <div class="stat-value" id="valUjian">7</div>
-          <div class="stat-foot text-amber">● Berlangsung sekarang</div>
-        </div>
-      </section>
+      <!-- SISWA -->
+      <div id="view-siswa" class="view-section">
+        <div class="page-title"><h1>Data Siswa</h1><p>Kelola peserta ujian CBT (tersimpan langsung ke Google Sheets)</p></div>
+        <section class="table-card">
+          <form class="form-inline" onsubmit="submitForm(event, 'add_siswa')">
+            <input name="nama" placeholder="Nama Lengkap" required />
+            <input name="nis" placeholder="NIS" required />
+            <input name="kelas" placeholder="Kelas (mis: XII-A)" required />
+            <input name="ruang" placeholder="Ruang (mis: Lab 1)" required />
+            <button type="submit" class="btn btn-primary">+ Tambah Siswa</button>
+          </form>
+          <table><thead><tr><th>No</th><th>Nama</th><th>NIS</th><th>Kelas</th><th>Ruang</th><th>Aksi</th></tr></thead><tbody id="siswaBody"></tbody></table>
+        </section>
+      </div>
 
-      <!-- Live Monitoring Table -->
-      <section class="table-card">
-        <div class="table-header">
-          <h2>Monitoring Live Ujian</h2>
-          <div class="live-pill"><span class="dot"></span> <span id="liveStatus">Live • Update setiap 5 detik</span></div>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Nama Ujian</th>
-              <th>Ruangan</th>
-              <th>Peserta</th>
-              <th>Progress</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="ujianTableBody"></tbody>
-        </table>
-      </section>
+      <!-- GURU -->
+      <div id="view-guru" class="view-section">
+        <div class="page-title"><h1>Data Guru / Pengawas</h1><p>Tambah atau hapus daftar guru pengawas ujian</p></div>
+        <section class="table-card">
+          <form class="form-inline" onsubmit="submitForm(event, 'add_guru')">
+            <input name="nama" placeholder="Nama Guru" required />
+            <input name="mapel" placeholder="Mata Pelajaran" required />
+            <select name="status"><option value="Aktif">Aktif</option><option value="Tidak Aktif">Tidak Aktif</option></select>
+            <button type="submit" class="btn btn-primary">+ Tambah Guru</button>
+          </form>
+          <table><thead><tr><th>No</th><th>Nama Guru</th><th>Mapel</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="guruBody"></tbody></table>
+        </section>
+      </div>
+
+      <!-- RUANG -->
+      <div id="view-ruang" class="view-section">
+        <div class="page-title"><h1>Data Ruang Ujian</h1><p>Atur ketersediaan laboratorium dan ruang ujian</p></div>
+        <section class="table-card">
+          <form class="form-inline" onsubmit="submitForm(event, 'add_ruang')">
+            <input name="nama_ruang" placeholder="Nama Ruang (mis: Lab Komputer 1)" required />
+            <input name="kapasitas" type="number" placeholder="Kapasitas" required />
+            <select name="status"><option value="Tersedia">Tersedia</option><option value="Dipakai">Dipakai</option></select>
+            <button type="submit" class="btn btn-primary">+ Tambah Ruang</button>
+          </form>
+          <table><thead><tr><th>No</th><th>Nama Ruang</th><th>Kapasitas</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ruangBody"></tbody></table>
+        </section>
+      </div>
+
+      <!-- UJIAN -->
+      <div id="view-ujian" class="view-section">
+        <div class="page-title"><h1>Manajemen Ujian</h1><p>Buat jadwal ujian baru beserta token otomatis untuk siswa</p></div>
+        <section class="table-card">
+          <form class="form-inline" onsubmit="submitForm(event, 'add_ujian')">
+            <input name="nama_ujian" placeholder="Nama Ujian (mis: TKA Matematika — Paket A)" required />
+            <input name="ruangan" placeholder="Ruangan (mis: Ruang 05 — Lab 1)" required />
+            <input name="total_peserta" type="number" placeholder="Total Peserta" required />
+            <select name="status"><option value="Berlangsung">Berlangsung</option><option value="Hampir Selesai">Hampir Selesai</option><option value="Selesai">Selesai</option></select>
+            <button type="submit" class="btn btn-primary">+ Buat Ujian</button>
+          </form>
+          <table><thead><tr><th>No</th><th>Nama Ujian</th><th>Ruangan</th><th>Peserta</th><th>Token</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="ujianBody"></tbody></table>
+        </section>
+      </div>
+
+      <!-- MONITORING PELANGGARAN -->
+      <div id="view-monitoring" class="view-section">
+        <div class="page-title"><h1>Monitoring Live & Log Pelanggaran</h1><p>Catatan otomatis jika siswa pindah tab atau keluar layar penuh</p></div>
+        <section class="table-card">
+          <div class="table-header"><h2>Log Anti-Nyontek Terbaru</h2><div class="live-pill"><span class="dot"></span> Realtime</div></div>
+          <table><thead><tr><th>Waktu</th><th>NIS</th><th>Nama Siswa</th><th>Ujian</th><th>Jenis Pelanggaran</th></tr></thead><tbody id="logBody"></tbody></table>
+        </section>
+      </div>
+
+      <!-- PENGATURAN -->
+      <div id="view-pengaturan" class="view-section">
+        <div class="page-title"><h1>Pengaturan Sistem</h1><p>Status koneksi backend Google Apps Script</p></div>
+        <section class="table-card">
+          <p style="font-size:14px;line-height:1.8;">
+            <strong>Status API URL:</strong> <span id="apiInfo"></span><br>
+            <strong>Tips:</strong> Setiap kali mengubah kode di Apps Script, selalu pilih <em>Deploy → Manage deployments → Edit → New version</em> agar perubahan terbaca oleh dashboard ini.
+          </p>
+        </section>
+      </div>
 
       <footer>Sistem CBT TKA • Versi 2.4.1 • © 2026</footer>
     </main>
   </div>
 
   <script>
-    // Tempel Web App URL Google Apps Script Anda di sini:
-    const API_URL = "https://script.google.com/macros/s/AKfycbxpE6wo3TdzmITO410qcrOL4GxwGJYTHU5-xTMQBM0745fpmjl2aRh41YWGBVr8skQH/exec";
+    // TEMPEL WEB APP URL GOOGLE APPS SCRIPT ANDA DI SINI:
+    const API_URL = "";
 
-    // Data awal (fallback jika API_URL belum diisi)
-    let ujianData = [
-      { nama_ujian: "TKA Matematika — Paket A", ruangan: "Ruang 05 — Lab Komputer 1", peserta_aktif: 30, total_peserta: 32, progress: 78, status: "Berlangsung" },
-      { nama_ujian: "TKA Bahasa Indonesia — Paket B", ruangan: "Ruang 12 — Lab Komputer 3", peserta_aktif: 25, total_peserta: 30, progress: 52, status: "Berlangsung" },
-      { nama_ujian: "TKA IPA — Paket C", ruangan: "Ruang 08 — Lab Komputer 2", peserta_aktif: 22, total_peserta: 30, progress: 90, status: "Hampir Selesai" },
-      { nama_ujian: "TKA Bahasa Inggris — Paket A", ruangan: "Ruang 03 — Lab Komputer 4", peserta_aktif: 18, total_peserta: 28, progress: 23, status: "Berlangsung" }
-    ];
+    let state = { siswa: [], guru: [], ruang: [], liveUjian: [], pelanggaran: [] };
 
-    function formatAngka(n) {
-      return Number(n || 0).toLocaleString('id-ID');
+    function switchView(name) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === name));
+      document.querySelectorAll('.view-section').forEach(el => el.classList.toggle('active', el.id === 'view-' + name));
     }
 
-    function renderTable(list) {
-      const tbody = document.getElementById('ujianTableBody');
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;">Tidak ada data ujian ditemukan.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = list.map((u, idx) => {
+    function fmt(n) { return Number(n || 0).toLocaleString('id-ID'); }
+    function q() { return document.getElementById('searchInput').value.toLowerCase(); }
+
+    function renderAll() {
+      const term = q();
+
+      // Dashboard Ujian
+      const uFiltered = state.liveUjian.filter(u => String(u.nama_ujian || '').toLowerCase().includes(term) || String(u.ruangan || '').toLowerCase().includes(term));
+      document.getElementById('dashboardUjianBody').innerHTML = uFiltered.length ? uFiltered.map((u, i) => {
         const isHampir = String(u.status).toLowerCase().includes('hampir');
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${u.nama_ujian}</strong></td>
-            <td>${u.ruangan}</td>
-            <td>${u.peserta_aktif}/${u.total_peserta}</td>
-            <td>
-              <div class="progress-wrap">
-                <div class="progress-bar"><div class="progress-fill" style="width:${u.progress}%"></div></div>
-                <span>${u.progress}%</span>
-              </div>
-            </td>
-            <td><span class="badge ${isHampir ? 'badge-amber' : 'badge-green'}">${u.status}</span></td>
-            <td><button class="btn-lihat ${isHampir ? 'amber' : ''}" onclick="alert('Detail Ujian: ${u.nama_ujian}\\nRuangan: ${u.ruangan}\\nProgress: ${u.progress}%')">Lihat</button></td>
-          </tr>
-        `;
-      }).join('');
-    }
+        return `<tr><td>${i+1}</td><td><strong>${u.nama_ujian}</strong></td><td>${u.ruangan}</td><td>${u.peserta_aktif || 0}/${u.total_peserta || 0}</td><td><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${u.progress || 0}%"></div></div><span>${u.progress || 0}%</span></div></td><td><span class="badge ${isHampir ? 'badge-amber' : 'badge-green'}">${u.status}</span></td><td><strong>${u.token || '-'}</strong></td></tr>`;
+      }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b;">Tidak ada data ujian ditemukan.</td></tr>';
 
-    function filterTable() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const filtered = ujianData.filter(u =>
-        String(u.nama_ujian).toLowerCase().includes(q) ||
-        String(u.ruangan).toLowerCase().includes(q)
-      );
-      renderTable(filtered);
+      // Siswa
+      const sFiltered = state.siswa.filter(s => String(s.nama || '').toLowerCase().includes(term) || String(s.nis || '').toLowerCase().includes(term));
+      document.getElementById('siswaBody').innerHTML = sFiltered.length ? sFiltered.map((s, i) => `
+        <tr><td>${i+1}</td><td><strong>${s.nama}</strong></td><td>${s.nis}</td><td>${s.kelas}</td><td>${s.ruang}</td><td><button class="btn btn-danger" onclick="deleteRow('Siswa', '${s.id}')">Hapus</button></td></tr>
+      `).join('') : '<tr><td colspan="6" style="text-align:center;color:#64748b;">Belum ada data siswa.</td></tr>';
+
+      // Guru
+      const gFiltered = state.guru.filter(g => String(g.nama || '').toLowerCase().includes(term) || String(g.mapel || '').toLowerCase().includes(term));
+      document.getElementById('guruBody').innerHTML = gFiltered.length ? gFiltered.map((g, i) => `
+        <tr><td>${i+1}</td><td><strong>${g.nama}</strong></td><td>${g.mapel}</td><td><span class="badge badge-green">${g.status}</span></td><td><button class="btn btn-danger" onclick="deleteRow('Guru', '${g.id}')">Hapus</button></td></tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada data guru.</td></tr>';
+
+      // Ruang
+      const rFiltered = state.ruang.filter(r => String(r.nama_ruang || '').toLowerCase().includes(term));
+      document.getElementById('ruangBody').innerHTML = rFiltered.length ? rFiltered.map((r, i) => `
+        <tr><td>${i+1}</td><td><strong>${r.nama_ruang}</strong></td><td>${r.kapasitas}</td><td><span class="badge ${String(r.status).toLowerCase()==='tersedia'?'badge-green':'badge-amber'}">${r.status}</span></td><td><button class="btn btn-danger" onclick="deleteRow('Ruang', '${r.id}')">Hapus</button></td></tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada data ruang.</td></tr>';
+
+      // Manajemen Ujian
+      document.getElementById('ujianBody').innerHTML = uFiltered.length ? uFiltered.map((u, i) => `
+        <tr><td>${i+1}</td><td><strong>${u.nama_ujian}</strong></td><td>${u.ruangan}</td><td>${u.total_peserta}</td><td><strong>${u.token || '-'}</strong></td><td><span class="badge badge-green">${u.status}</span></td><td><button class="btn btn-danger" onclick="deleteRow('Ujian', '${u.id}')">Hapus</button></td></tr>
+      `).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b;">Belum ada data ujian.</td></tr>';
+
+      // Log Pelanggaran
+      document.getElementById('logBody').innerHTML = state.pelanggaran.length ? state.pelanggaran.map(p => `
+        <tr><td>${p.waktu}</td><td>${p.nis}</td><td><strong>${p.nama_siswa}</strong></td><td>${p.nama_ujian}</td><td><span class="badge badge-red">${p.jenis_pelanggaran}</span></td></tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada pelanggaran terdeteksi.</td></tr>';
     }
 
     async function loadDashboard() {
-      const now = new Date().toLocaleString('id-ID', {
-        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
-      });
-      document.getElementById('lastUpdated').textContent =
-        `Selamat datang — Ringkasan sistem CBT Versi TKA • Diperbarui hari ini, ${now} WIB`;
+      const now = new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      document.getElementById('lastUpdated').textContent = `Selamat datang — Ringkasan sistem CBT Versi TKA • Diperbarui hari ini, ${now} WIB`;
+      document.getElementById('apiInfo').textContent = API_URL ? 'Terhubung (' + API_URL.slice(0, 45) + '...)' : 'Belum diisi!';
 
-      if (!API_URL) {
-        renderTable(ujianData);
-        return;
-      }
-
+      if (!API_URL) { renderAll(); return; }
       try {
         const res = await fetch(`${API_URL}?action=dashboard`);
         const json = await res.json();
         if (json.status === 'success') {
-          document.getElementById('valSiswa').textContent = formatAngka(json.stats.totalSiswa);
-          document.getElementById('valGuru').textContent = formatAngka(json.stats.totalGuru);
-          document.getElementById('valRuang').textContent = formatAngka(json.stats.totalRuang);
+          document.getElementById('valSiswa').textContent = fmt(json.stats.totalSiswa);
+          document.getElementById('valGuru').textContent = fmt(json.stats.totalGuru);
+          document.getElementById('valRuang').textContent = fmt(json.stats.totalRuang);
           document.getElementById('subRuang').textContent = `${json.stats.ruangTersedia} ruang tersedia`;
-          document.getElementById('valUjian').textContent = formatAngka(json.stats.ujianAktif);
+          document.getElementById('valUjian').textContent = fmt(json.stats.ujianAktif);
           document.getElementById('notifCount').textContent = json.stats.pelanggaranBaru;
-          ujianData = json.liveUjian;
-          filterTable();
+          state = {
+            siswa: json.siswa || [],
+            guru: json.guru || [],
+            ruang: json.ruang || [],
+            liveUjian: json.liveUjian || [],
+            pelanggaran: json.pelanggaran || []
+          };
+          renderAll();
+          document.getElementById('liveStatus').textContent = 'Live • Update setiap 5 detik';
         }
       } catch (e) {
         document.getElementById('liveStatus').textContent = 'Offline • Cek koneksi API';
+      }
+    }
+
+    async function submitForm(e, action) {
+      e.preventDefault();
+      if (!API_URL) return alert('Isi API_URL terlebih dahulu!');
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      data.action = action;
+      const btn = e.target.querySelector('button');
+      const oldText = btn.textContent;
+      btn.textContent = 'Menyimpan...'; btn.disabled = true;
+      try {
+        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) });
+        const json = await res.json();
+        if (json.status === 'success') {
+          e.target.reset();
+          await loadDashboard();
+        } else {
+          alert('Gagal: ' + json.message);
+        }
+      } catch (err) {
+        alert('Gagal terhubung ke Apps Script. Pastikan sudah Deploy versi terbaru.');
+      }
+      btn.textContent = oldText; btn.disabled = false;
+    }
+
+    async function deleteRow(sheet, id) {
+      if (!confirm('Hapus data ini dari Google Sheets?')) return;
+      try {
+        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'delete_row', sheet, id }) });
+        const json = await res.json();
+        if (json.status === 'success') await loadDashboard();
+        else alert('Gagal: ' + json.message);
+      } catch (err) {
+        alert('Gagal menghapus data.');
       }
     }
 

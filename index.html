@@ -107,21 +107,19 @@
       font-family: Arial, Helvetica, sans-serif;
     }
     .kp-header {
-      display: grid; grid-template-columns: 64px 1fr 64px;
-      align-items: center; border-bottom: 1.5px solid #000;
-      padding: 6px 10px; gap: 6px; background: #fff; min-height: 78px;
-    }
-    .kp-logo {
-      width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
-      padding: 2px; overflow: hidden; font-size: 9px; color: #64748b; text-align: center;
-    }
-    .kp-logo img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
-    .kp-title { text-align: center; line-height: 1.25; padding: 0 4px; }
-    .kp-title .t1 { font-size: 12.5px; font-weight: 500; text-transform: uppercase; }
-    .kp-title .t2 { font-size: 11.5px; font-weight: 500; text-transform: uppercase; }
-    .kp-title .t3 { font-size: 15px; font-weight: 800; text-transform: uppercase; margin: 2px 0; }
-    .kp-title .t4 { font-size: 11px; font-weight: 500; text-transform: uppercase; }
-
+  display: grid; grid-template-columns: 52px 1fr 52px;
+  align-items: center; border-bottom: 1.5px solid #000;
+  padding: 6px 6px; gap: 4px; background: #fff; min-height: 70px;
+}
+.kp-logo {
+  width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+  padding: 1px; overflow: hidden; font-size: 8px; color: #64748b; text-align: center;
+}
+.kp-title { text-align: center; line-height: 1.25; padding: 0 2px; }
+.kp-title .t1 { font-size: 11px; font-weight: 500; text-transform: uppercase; }
+.kp-title .t2 { font-size: 10px; font-weight: 500; text-transform: uppercase; white-space: nowrap; }
+.kp-title .t3 { font-size: 12.5px; font-weight: 800; text-transform: uppercase; margin: 2px 0; white-space: nowrap; }
+.kp-title .t4 { font-size: 10px; font-weight: 500; text-transform: uppercase; }
     .kp-body { position: relative; padding: 10px 14px 12px; overflow: hidden; min-height: 235px; }
     .kp-watermark {
       position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
@@ -149,13 +147,13 @@
     /* Blok TTD & Stempel proporsional */
     .kp-sign { flex: 1; font-size: 11.5px; line-height: 1.3; position: relative; min-width: 185px; padding-left: 14px; }
     .kp-sign-img {
-      position: relative; height: 58px; display: flex; align-items: center;
-      margin: -6px 0 -10px -12px; pointer-events: none;
-    }
-    .kp-sign-img img {
-      max-width: 195px; width: auto; object-fit: contain;
-      mix-blend-mode: multiply; display: block;
-    }
+  position: relative; height: 72px; display: flex; align-items: center;
+  margin: -10px 0 -14px -18px; pointer-events: none;
+}
+.kp-sign-img img {
+  max-width: 240px; width: auto; height: 110px !important; object-fit: contain;
+  mix-blend-mode: multiply; display: block;
+}
     .kp-sign-name { font-weight: 700; text-transform: uppercase; position: relative; z-index: 2; }
     .kp-sign-nip { font-size: 11px; position: relative; z-index: 2; }
 

@@ -296,13 +296,54 @@
       .m-row label { text-align: left; }
     }
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
+      @page { size: A4 portrait; margin: 6mm; }
       body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .topbar, .sidebar, .page-title, .no-print, .modal-overlay, footer { display: none !important; }
       .main { padding: 0 !important; }
       .table-card { box-shadow: none !important; background: transparent !important; padding: 0 !important; }
-      .cards-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-      .kp-card { max-width: none !important; }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        align-items: stretch !important;
+      }
+      .kp-card {
+        max-width: none !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .kp-body {
+        padding: 8px 9px 10px !important;
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .kp-content {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+      .kp-table td { font-size: 10.5px !important; padding: 1px 2px !important; }
+      .kp-table td.lbl { width: 98px !important; }
+
+      /* Baris bawah pas untuk kertas A4 (QR tidak terpotong) */
+      .kp-bottom {
+        grid-template-columns: 62px minmax(0, 1fr) 66px !important;
+        gap: 5px !important;
+        margin-top: 6px !important;
+      }
+      .kp-photo, .kp-photo img { width: 62px !important; height: 82px !important; }
+      .kp-sign { font-size: 9.5px !important; }
+      .kp-sign-img { height: 50px !important; margin: -4px 0 -8px -6px !important; }
+      .kp-sign-img img { height: 76px !important; max-width: 125px !important; }
+      .kp-sign-nip { font-size: 9px !important; }
+
+      .kp-qr { width: 66px !important; padding: 2px !important; }
+      .kp-qr img { width: 58px !important; height: 58px !important; }
+      .kp-qr span { font-size: 6.5px !important; }
     }
   </style>
 </head>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Pengawas &amp; Guru — Sistem CBT • TKA</title>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #e2e8f0; color: #1e293b; min-height: 100vh; }
+    .topbar { background: #1d2647; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { font-size: 16px; }
+    .wrap { max-width: 960px; margin: 18px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    label { font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+    .btn { padding: 9px 14px; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; color: #fff; background: #2563eb; }
+    .btn-green { background: #16a34a; }
+    .btn-dark { background: #1e293b; }
+    .btn-red { background: #dc2626; }
+    .section { display: none; }
+    .section.active { display: block; }
+    #reader { width: 100%; max-width: 380px; margin: 12px auto; border: 2px solid #2563eb; border-radius: 8px; overflow: hidden; }
+    .scan-msg { text-align: center; padding: 10px; border-radius: 6px; font-weight: 700; font-size: 13.5px; margin-top: 8px; background: #f1f5f9; }
+    .scan-ok { background: #dcfce7; color: #166534; }
+    .scan-err { background: #fee2e2; color: #991b1b; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    th, td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
+    th { background: #f1f5f9; text-align: center; }
+    .badge { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; color: #fff; }
+    .bg-hadir { background: #16a34a; } .bg-belum { background: #94a3b8; } .bg-izin { background: #d97706; } .bg-alpa { background: #dc2626; }
+    .kop { text-align: center; border-bottom: 2.5px double #000; padding-bottom: 8px; margin-bottom: 12px; }
+    .kop h2 { font-size: 16px; text-transform: uppercase; }
+    .kop p { font-size: 12px; }
+    .ttd-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: center; margin-top: 24px; font-size: 12.5px; }
+    .ttd-space { height: 58px; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff; }
+      .no-print, .topbar { display: none !important; }
+      .wrap { margin: 0; max-width: none; padding: 0; }
+      .card { box-shadow: none; padding: 0; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>👨‍🏫 Panel Pengawas Ruang • Sistem CBT TKA</h1>
+    <a href="index.html" style="color:#cbd5e1;font-size:12.5px;text-decoration:none;">← Admin</a>
+  </div>
+
+  <div class="wrap">
+    <!-- PENGATURAN SESI -->
+    <div class="card no-print">
+      <div class="grid">
+        <div><label>Ruang Ujian</label><select id="pRuang" onchange="renderAll()"></select></div>
+        <div><label>Sesi</label><select id="pSesi" onchange="renderAll()"><option>Sesi 1</option><option>Sesi 2</option><option>Sesi 3</option></select></div>
+        <div><label>Mata Pelajaran</label><input id="pMapel" value="Bahasa Indonesia" oninput="renderAll()" /></div>
+        <div><label>Tanggal</label><input id="pTanggal" type="date" onchange="renderAll()" /></div>
+        <div><label>Pengawas 1</label><input id="pPengawas1" placeholder="Nama Pengawas 1" oninput="renderAll()" /></div>
+        <div><label>Pengawas 2</label><input id="pPengawas2" placeholder="Nama Pengawas 2" oninput="renderAll()" /></div>
+      </div>
+    </div>
+
+    <!-- MENU TAB -->
+    <div class="card">
+      <div class="tabs no-print">
+        <button class="tab active" data-tab="scan" onclick="switchTab('scan')">📷 Scan QR Absen</button>
+        <button class="tab" data-tab="hadir" onclick="switchTab('hadir')">📝 Daftar Hadir (PDF)</button>
+        <button class="tab" data-tab="ba" onclick="switchTab('ba')">📄 Berita Acara (Print)</button>
+      </div>
+
+      <!-- TAB 1: SCAN QR -->
+      <div id="sec-scan" class="section active no-print">
+        <div style="text-align:center;">
+          <button class="btn" onclick="startScan()">📷 Mulai Kamera Scan</button>
+          <button class="btn btn-red" onclick="stopScan()">⏹ Stop Kamera</button>
+        </div>
+        <div id="reader"></div>
+        <div id="scanStatus" class="scan-msg">Arahkan kamera ke QR Code kartu peserta</div>
+        <div style="margin-top:12px;display:flex;gap:8px;max-width:420px;margin-left:auto;margin-right:auto;">
+          <input id="manualNisn" placeholder="Atau ketik NISN manual..." />
+          <button class="btn btn-green" onclick="absenManual()">Hadir</button>
+        </div>
+        <p style="text-align:center;font-size:12px;color:#64748b;margin-top:10px;" id="rekapMini"></p>
+      </div>
+
+      <!-- TAB 2: DAFTAR HADIR -->
+      <div id="sec-hadir" class="section">
+        <div class="no-print" style="display:flex;justify-content:space-between;margin-bottom:10px;align-items:center;">
+          <strong>Preview Daftar Hadir Digital</strong>
+          <button class="btn btn-dark" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        </div>
+        <div id="printHadir"></div>
+      </div>
+
+      <!-- TAB 3: BERITA ACARA -->
+      <div id="sec-ba" class="section">
+        <div class="no-print" style="margin-bottom:12px;">
+          <label>Catatan Pelaksanaan Ujian (kendala teknis / siswa sakit / dll.)</label>
+          <textarea id="baCatatan" rows="3" oninput="renderAll()">Ujian berlangsung dengan tertib, lancar, dan aman.</textarea>
+          <div style="margin-top:8px;display:flex;gap:8px;">
+            <button class="btn btn-green" onclick="simpanBA()">💾 Simpan ke Sheets</button>
+            <button class="btn btn-dark" onclick="window.print()">🖨️ Cetak Berita Acara</button>
+          </div>
+        </div>
+        <div id="printBA"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // TEMPEL WEB APP URL GOOGLE APPS SCRIPT ANDA DI SINI:
+    const API_URL = "";
+
+    let siswa = [];
+    let hadirData = [];
+    let qrScanner = null;
+    let lastScan = '';
+
+    document.getElementById('pTanggal').value = new Date().toISOString().slice(0, 10);
+
+    function getNisn(s) {
+      const k = Object.keys(s || {}).find(x => x.trim().toLowerCase().includes('nis'));
+      return k ? String(s[k]).trim() : '';
+    }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function tglID(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso + 'T00:00:00');
+      return isNaN(d) ? iso : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function switchTab(t) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + t));
+      if (t !== 'scan') stopScan();
+      renderAll();
+    }
+
+    async function loadData() {
+      if (!API_URL) return;
+      try {
+        const [rDash, rHadir] = await Promise.all([
+          fetch(`${API_URL}?action=dashboard`).then(r => r.json()),
+          fetch(`${API_URL}?action=get_hadir`).then(r => r.json())
+        ]);
+        if (rDash.status === 'success') {
+          siswa = rDash.siswa || [];
+          const sel = document.getElementById('pRuang');
+          const cur = sel.value;
+          const rList = [...new Set(siswa.map(s => String(s.ruang || '').trim()).filter(Boolean))].sort();
+          sel.innerHTML = rList.map(r => `<option value="${esc(r)}">Ruang ${esc(r)}</option>`).join('');
+          if (cur && rList.includes(cur)) sel.value = cur;
+        }
+        if (rHadir.status === 'success') hadirData = rHadir.data || [];
+        renderAll();
+      } catch (e) { console.error(e); }
+    }
+
+    function getAbsenMap() {
+      const tgl = document.getElementById('pTanggal').value;
+      const sesi = document.getElementById('pSesi').value;
+      const mapel = document.getElementById('pMapel').value.trim();
+      const map = {};
+      hadirData.forEach(h => {
+        if (h.tanggal === tgl && h.sesi === sesi && h.mapel === mapel) {
+          map[String(h.nisn).trim()] = h;
+        }
+      });
+      return map;
+    }
+
+    async function catatAbsen(nisnInput) {
+      const code = String(nisnInput || '').trim();
+      const st = document.getElementById('scanStatus');
+      const s = siswa.find(x => getNisn(x) === code || String(x.nomor_peserta || '').trim() === code);
+      if (!s) {
+        st.className = 'scan-msg scan-err';
+        st.textContent = `❌ Kode "${code}" tidak ditemukan di data siswa!`;
+        return;
+      }
+      const ruangPilih = document.getElementById('pRuang').value;
+      const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+      const payload = {
+        action: 'save_hadir',
+        tanggal: document.getElementById('pTanggal').value,
+        sesi: document.getElementById('pSesi').value,
+        mapel: document.getElementById('pMapel').value.trim(),
+        ruang: ruangPilih,
+        nisn: getNisn(s),
+        nama: s.nama,
+        kelas: s.kelas,
+        jam_hadir: jam,
+        status: 'Hadir',
+        pengawas: document.getElementById('pPengawas1').value.trim()
+      };
+      st.className = 'scan-msg';
+      st.textContent = `Menyimpan ${s.nama}...`;
+      const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) }).then(r => r.json());
+      if (res.status === 'success') {
+        st.className = 'scan-msg scan-ok';
+        st.textContent = `✅ HADIR: ${s.nama} (${s.kelas}) — ${jam}`;
+        await loadData();
+      } else {
+        st.className = 'scan-msg scan-err';
+        st.textContent = `❌ Gagal: ${res.message}`;
+      }
+    }
+
+    function absenManual() {
+      const val = document.getElementById('manualNisn').value.trim();
+      if (!val) return;
+      catatAbsen(val);
+      document.getElementById('manualNisn').value = '';
+    }
+
+    function startScan() {
+      if (qrScanner) return;
+      qrScanner = new Html5Qrcode('reader');
+      qrScanner.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 230, height: 230 } },
+        (decodedText) => {
+          if (decodedText === lastScan) return;
+          lastScan = decodedText;
+          setTimeout(() => lastScan = '', 2500);
+          catatAbsen(decodedText);
+        }
+      ).catch(() => {
+        document.getElementById('scanStatus').textContent = 'Kamera tidak dapat diakses. Gunakan izin kamera browser.';
+      });
+    }
+
+    function stopScan() {
+      if (qrScanner) {
+        qrScanner.stop().then(() => { qrScanner.clear(); qrScanner = null; }).catch(() => { qrScanner = null; });
+      }
+    }
+
+    function renderAll() {
+      const ruang = document.getElementById('pRuang').value;
+      const sesi = document.getElementById('pSesi').value;
+      const mapel = document.getElementById('pMapel').value.trim();
+      const tgl = document.getElementById('pTanggal').value;
+      const p1 = document.getElementById('pPengawas1').value.trim();
+      const p2 = document.getElementById('pPengawas2').value.trim();
+      const catatan = document.getElementById('baCatatan').value.trim();
+
+      const list = ruang ? siswa.filter(s => String(s.ruang || '').trim() === ruang) : siswa;
+      const absenMap = getAbsenMap();
+      const hadirList = list.filter(s => absenMap[getNisn(s)] && absenMap[getNisn(s)].status === 'Hadir');
+      const tidakHadirList = list.filter(s => !absenMap[getNisn(s)]);
+
+      document.getElementById('rekapMini').textContent =
+        `Ruang ${ruang || '-'} • Terdaftar: ${list.length} | Hadir: ${hadirList.length} | Belum Hadir: ${tidakHadirList.length}`;
+
+      const kop = `<div class="kop"><h2>SMA NEGERI 1 LOSARANG</h2><p>SISTEM CBT • TKA — TAHUN PELAJARAN 2026/2027</p></div>`;
+
+      document.getElementById('printHadir').innerHTML = `
+        ${kop}
+        <h3 style="text-align:center;text-decoration:underline;margin-bottom:10px;">DAFTAR HADIR PESERTA UJIAN</h3>
+        <p style="font-size:12px;margin-bottom:8px;">
+          <strong>Ruang:</strong> ${esc(ruang)} &nbsp;|&nbsp; <strong>Sesi:</strong> ${esc(sesi)} &nbsp;|&nbsp;
+          <strong>Mapel:</strong> ${esc(mapel)} &nbsp;|&nbsp; <strong>Tanggal:</strong> ${esc(tglID(tgl))}
+        </p>
+        <table>
+          <thead><tr><th>No</th><th>No. Peserta</th><th>NISN</th><th>Nama</th><th>Kelas</th><th>Jam Hadir</th><th>Status</th></tr></thead>
+          <tbody>${list.map((s, i) => {
+            const a = absenMap[getNisn(s)];
+            return `<tr>
+              <td style="text-align:center;">${i+1}</td>
+              <td>${esc(s.nomor_peserta || getNisn(s))}</td>
+              <td>${esc(getNisn(s))}</td>
+              <td>${esc(String(s.nama || '').toUpperCase())}</td>
+              <td style="text-align:center;">${esc(s.kelas)}</td>
+              <td style="text-align:center;">${a ? esc(a.jam_hadir) : '-'}</td>
+              <td style="text-align:center;"><span class="badge ${a ? 'bg-hadir' : 'bg-belum'}">${a ? esc(a.status) : 'Belum'}</span></td>
+            </tr>`;
+          }).join('') || '<tr><td colspan="7" style="text-align:center;">Belum ada peserta di ruang ini.</td></tr>'}</tbody>
+        </table>
+        <div class="ttd-row">
+          <div>Pengawas 1,<div class="ttd-space"></div><strong>${esc(p1 || '(............................)')}</strong></div>
+          <div>Losarang, ${esc(tglID(tgl))}<br>Pengawas 2,<div class="ttd-space"></div><strong>${esc(p2 || '(............................)')}</strong></div>
+        </div>`;
+
+      const daftarAbsen = tidakHadirList.length
+        ? tidakHadirList.map(s => `${s.nama} (${getNisn(s)})`).join(', ')
+        : 'Nihil';
+
+      document.getElementById('printBA').innerHTML = `
+        ${kop}
+        <h3 style="text-align:center;text-decoration:underline;margin-bottom:10px;">BERITA ACARA PELAKSANAAN UJIAN</h3>
+        <p style="font-size:12.5px;text-align:justify;margin-bottom:10px;">
+          Pada hari ini, tanggal <strong>${esc(tglID(tgl))}</strong>, di <strong>Ruang ${esc(ruang)}</strong> (${esc(sesi)})
+          telah dilaksanakan ujian mata pelajaran <strong>${esc(mapel)}</strong> dengan rekapitulasi kehadiran otomatis sebagai berikut:
+        </p>
+        <table>
+          <tr><td style="width:40%;">Jumlah Peserta Terdaftar</td><td><strong>${list.length}</strong> orang</td></tr>
+          <tr><td>Jumlah Peserta Hadir</td><td><strong>${hadirList.length}</strong> orang</td></tr>
+          <tr><td>Jumlah Peserta Tidak Hadir</td><td><strong>${tidakHadirList.length}</strong> orang</td></tr>
+          <tr><td>Peserta Tidak Hadir</td><td>${esc(daftarAbsen)}</td></tr>
+        </table>
+        <p style="font-size:12.5px;margin-top:12px;"><strong>Catatan Pengawas:</strong></p>
+        <div style="border:1px solid #000;padding:8px;min-height:60px;font-size:12px;margin-top:4px;">${esc(catatan)}</div>
+        <div class="ttd-row">
+          <div>Pengawas 1,<div class="ttd-space"></div><strong>${esc(p1 || '(............................)')}</strong></div>
+          <div>Losarang, ${esc(tglID(tgl))}<br>Pengawas 2,<div class="ttd-space"></div><strong>${esc(p2 || '(............................)')}</strong></div>
+        </div>`;
+    }
+
+    async function simpanBA() {
+      const ruang = document.getElementById('pRuang').value;
+      const list = ruang ? siswa.filter(s => String(s.ruang || '').trim() === ruang) : siswa;
+      const absenMap = getAbsenMap();
+      const hadirList = list.filter(s => absenMap[getNisn(s)] && absenMap[getNisn(s)].status === 'Hadir');
+      const tidakHadirList = list.filter(s => !absenMap[getNisn(s)]);
+      const payload = {
+        action: 'save_berita_acara',
+        tanggal: document.getElementById('pTanggal').value,
+        sesi: document.getElementById('pSesi').value,
+        mapel: document.getElementById('pMapel').value.trim(),
+        ruang: ruang,
+        terdaftar: list.length,
+        hadir: hadirList.length,
+        tidak_hadir: tidakHadirList.length,
+        daftar_absen: tidakHadirList.length ? tidakHadirList.map(s => `${s.nama} (${getNisn(s)})`).join(', ') : 'Nihil',
+        catatan: document.getElementById('baCatatan').value.trim(),
+        pengawas_1: document.getElementById('pPengawas1').value.trim(),
+        pengawas_2: document.getElementById('pPengawas2').value.trim()
+      };
+      const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) }).then(r => r.json());
+      alert(res.status === 'success' ? 'Berita Acara berhasil disimpan ke Google Sheets!' : 'Gagal: ' + res.message);
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
